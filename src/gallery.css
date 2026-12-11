@@ -1,0 +1,118 @@
+/* --- Parent gallery: student photo & video sharing ------------------------ */
+/* Teachers and the accountant share a photo or video for a child or a whole
+   class; it waits as "Pending Admin Approval" until an administrator approves
+   it, and only then does it appear in the family's gallery. */
+
+.gallery-module .admin-header { align-items: flex-start; }
+
+/* --- Share form ----------------------------------------------------------- */
+.gallery-share-panel { border: 1px solid #d9ebf1; border-radius: 16px; background: linear-gradient(180deg, #f6fcfe, #ffffff 55%); padding: 20px 22px; margin-bottom: 18px; animation: live-fade-in .28s ease both; }
+.gallery-share-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+.gallery-field-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; align-content: start; }
+.gallery-field-set .control-field:last-child,
+.gallery-field-set .control-field:nth-last-child(2) { grid-column: span 2; }
+.gallery-upload-set { display: flex; flex-direction: column; gap: 12px; }
+.gallery-preview { position: relative; border: 1px dashed #cfe4ea; border-radius: 14px; background: #f4fbfd; min-height: 232px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.gallery-preview img, .gallery-preview video { width: 100%; height: 100%; max-height: 320px; object-fit: contain; display: block; background: #0d1b22; }
+.gallery-preview-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #8aa2ae; text-align: center; padding: 26px 18px; }
+.gallery-preview-empty svg { color: #a9c4ce; }
+.gallery-preview-empty span { font-size: 13px; font-weight: 700; color: #6c8592; }
+.gallery-preview-empty small { font-size: 11.5px; color: #9aafb8; max-width: 260px; line-height: 1.5; }
+.gallery-upload-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.gallery-file-input { display: none; }
+.gallery-file-name { font-size: 11.5px; color: #6c8592; font-weight: 600; }
+.gallery-share-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid #e8f1f5; }
+.gallery-share-foot .fee-hint { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+
+/* --- Status pill ---------------------------------------------------------- */
+.gallery-status { display: inline-flex; align-items: center; border-radius: 20px; padding: 3px 9px; font-size: 10px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; background: #eef2f6; color: #5d7683; }
+.gallery-status.pending { background: #fdf1d8; color: #9a6b12; }
+.gallery-status.approved { background: #dcf5e6; color: #1b7a4d; }
+.gallery-status.rejected { background: #ffe4e1; color: #c0453a; }
+
+/* --- Cards / grid --------------------------------------------------------- */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.gallery-card { display: flex; flex-direction: column; border: 1px solid #e9f0f3; border-radius: 14px; background: #fff; overflow: hidden; box-shadow: 0 4px 14px #38718a0d; transition: .18s ease; }
+.gallery-card:hover { border-color: #cfe4ea; box-shadow: 0 10px 24px #38718a1c; transform: translateY(-2px); }
+.gallery-card-media { position: relative; border: 0; padding: 0; background: #0d1b22; aspect-ratio: 4 / 3; overflow: hidden; cursor: pointer; display: block; width: 100%; }
+.gallery-card-media img, .gallery-card-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-card-media:hover img, .gallery-card-media:hover video { transform: scale(1.04); }
+.gallery-card-media img, .gallery-card-media video { transition: transform .3s ease; }
+.gallery-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; }
+.gallery-play svg { background: #0d1b2299; border-radius: 50%; padding: 9px; width: 40px; height: 40px; backdrop-filter: blur(2px); }
+.gallery-card-body { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; }
+.gallery-card-body strong { font: 700 13.5px 'Plus Jakarta Sans', 'DM Sans', sans-serif; color: #2e4759; }
+.gallery-card-body small { font-size: 11px; color: #8aa2ae; line-height: 1.5; }
+.gallery-card-caption { margin: 2px 0 0; font-size: 11.5px; color: #6c8592; line-height: 1.5; }
+.gallery-card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 14px; }
+
+/* --- Family filter chips -------------------------------------------------- */
+.gallery-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.gallery-filter-chip { border: 1px solid #dfe9ed; background: #f7fbfc; color: #6b8593; border-radius: 20px; padding: 6px 13px; font-size: 11.5px; font-weight: 700; transition: .18s ease; }
+.gallery-filter-chip:hover { color: #2f88a3; background: #eef8fa; }
+.gallery-filter-chip.active { background: #fff; border-color: #cfe4ea; color: #247790; box-shadow: 0 3px 10px #2b5f701f; }
+
+/* --- Admin approval queue ------------------------------------------------- */
+.gallery-approval-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.gallery-approval-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; border: 1px solid #e9f0f3; border-radius: 14px; background: #fff; padding: 14px 18px; box-shadow: 0 4px 14px #38718a0d; transition: .18s ease; }
+.gallery-approval-row:hover { border-color: #cfe4ea; box-shadow: 0 8px 22px #38718a18; }
+.gallery-approval-thumb { position: relative; border: 0; padding: 0; width: 108px; height: 82px; border-radius: 11px; overflow: hidden; background: #0d1b22; cursor: pointer; flex-shrink: 0; }
+.gallery-approval-thumb img, .gallery-approval-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-approval-info { display: flex; flex-direction: column; gap: 5px; flex: 1 1 320px; min-width: 0; }
+.gallery-approval-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gallery-approval-top strong { font: 700 14.5px 'Plus Jakarta Sans', 'DM Sans', sans-serif; color: #2e4759; }
+.gallery-approval-info p { margin: 0; font-size: 12px; color: #6c8592; line-height: 1.5; }
+.gallery-approval-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.gallery-approval-facts span { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #8aa2ae; font-weight: 600; }
+.gallery-approval-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* --- Full-screen lightbox ------------------------------------------------- */
+.gallery-lightbox { position: fixed; inset: 0; z-index: 120; background: #06121ae6; backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 22px; animation: live-fade-in .2s ease both; }
+.gallery-lightbox-inner { position: relative; width: min(1080px, 100%); max-height: 92vh; background: #0d1b22; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 70px #00000073; }
+.gallery-lightbox-close { position: absolute; top: 12px; right: 12px; z-index: 2; border: 0; background: #0d1b22b3; color: #fff; border-radius: 50%; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; transition: .18s ease; }
+.gallery-lightbox-close:hover { background: #ffffff2e; }
+.gallery-lightbox-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; background: #06121a; }
+.gallery-lightbox-stage img, .gallery-lightbox-stage video { max-width: 100%; max-height: 68vh; display: block; }
+.gallery-lightbox-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 16px 20px; background: #0f2029; }
+.gallery-lightbox-meta h3 { font: 800 17px 'Plus Jakarta Sans', 'DM Sans', sans-serif; color: #f1f7fa; margin: 6px 0 4px; letter-spacing: -.4px; }
+.gallery-lightbox-meta p { margin: 0 0 4px; font-size: 12.5px; color: #b9ccd6; line-height: 1.5; }
+.gallery-lightbox-meta small { font-size: 11px; color: #7f97a3; }
+.gallery-lightbox-meta .eyebrow { color: #6fc4dd; }
+.gallery-lightbox-meta .secondary-button { background: #ffffff14; border-color: #ffffff2e; color: #eaf4f8; }
+.gallery-lightbox-meta .secondary-button:hover { background: #ffffff24; color: #fff; }
+
+/* --- Parent panel --------------------------------------------------------- */
+.parent-gallery-panel .gallery-grid { margin-top: 4px; }
+
+/* --- Responsive ----------------------------------------------------------- */
+@media (max-width: 900px) {
+  .gallery-share-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .gallery-field-set { grid-template-columns: minmax(0, 1fr); }
+  .gallery-field-set .control-field:last-child,
+  .gallery-field-set .control-field:nth-last-child(2) { grid-column: auto; }
+  .gallery-approval-thumb { width: 84px; height: 66px; }
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+
+/* --- Dark theme ----------------------------------------------------------- */
+[data-theme="dark"] .gallery-share-panel { background: linear-gradient(180deg, #16242c, #111d24 55%); border-color: #24363f; }
+[data-theme="dark"] .gallery-preview { background: #16242c; border-color: #2c424d; }
+[data-theme="dark"] .gallery-preview-empty span { color: #94a3b8; }
+[data-theme="dark"] .gallery-preview-empty small { color: #64748b; }
+[data-theme="dark"] .gallery-file-name { color: #94a3b8; }
+[data-theme="dark"] .gallery-share-foot { border-color: #24363f; }
+[data-theme="dark"] .gallery-card,
+[data-theme="dark"] .gallery-approval-row { background: #1e293b; border-color: #334155; }
+[data-theme="dark"] .gallery-card:hover,
+[data-theme="dark"] .gallery-approval-row:hover { border-color: #38bdf8; box-shadow: 0 10px 22px rgba(2, 6, 23, .5); }
+[data-theme="dark"] .gallery-card-body strong,
+[data-theme="dark"] .gallery-approval-top strong { color: #e2e8f0; }
+[data-theme="dark"] .gallery-card-body small,
+[data-theme="dark"] .gallery-card-caption,
+[data-theme="dark"] .gallery-approval-facts span { color: #94a3b8; }
+[data-theme="dark"] .gallery-approval-info p { color: #94a3b8; }
+[data-theme="dark"] .gallery-filter-chip { background: #16213a; border-color: #334155; color: #94a3b8; }
+[data-theme="dark"] .gallery-filter-chip:hover { background: #263951; color: #7dd3fc; }
+[data-theme="dark"] .gallery-filter-chip.active { background: #1e293b; border-color: #38bdf8; color: #7dd3fc; }

@@ -1,0 +1,638 @@
+/*
+   Mobile portal skin — Parent, Student, Teacher, Accountant and Office Assistant
+   phones only (< 768px). Administrators and every desktop viewport are untouched:
+   everything below is scoped under .pm-root (mounted only on small screens for
+   non-admin roles) or a max-width media query that also targets .pm-root only.
+   Palette: deep midnight navy #1E1B3A → #2C2752 header, frosted lavender-gray
+   #E4E6F1 body, royal-blue / indigo accents.
+*/
+
+.pm-root {
+  --pm-navy-1: #1E1B3A;
+  --pm-navy-2: #2C2752;
+  --pm-lavender: #E4E6F1;
+  --pm-royal: #4A63E7;
+  --pm-royal-deep: #3B62D9;
+  --pm-ink: #2A2B4A;
+  --pm-muted: #6E7292;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--pm-lavender);
+  color: var(--pm-ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ---- Dark navy top section --------------------------------------------- */
+.pm-header {
+  background: linear-gradient(170deg, var(--pm-navy-1) 4%, var(--pm-navy-2) 96%);
+  padding: 14px 18px 10px;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.pm-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pm-brand {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.pm-brand img { width: 26px; height: 26px; object-fit: contain; }
+
+.pm-notch {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(122, 144, 255, 0.85);
+  background: linear-gradient(160deg, #34305e, #232048);
+  color: #E7E9FF;
+  font: 700 13px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(94, 114, 229, 0.14);
+  margin-top: 6px;
+}
+
+.pm-burger {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.pm-search {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #B9BDE0;
+  backdrop-filter: blur(10px);
+}
+
+.pm-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 13.5px;
+}
+
+.pm-search input::placeholder { color: #A7ABD4; }
+
+/* ---- Welcome header block ------------------------------------------------ */
+.pm-welcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 18px;
+  padding-bottom: 16px;
+}
+
+.pm-welcome-avatar {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  font: 800 18px 'Plus Jakarta Sans', sans-serif;
+  color: #fff;
+  background: linear-gradient(150deg, #6D8BFF, var(--pm-royal-deep));
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 22px -8px rgba(74, 99, 231, 0.7);
+}
+
+.pm-welcome-copy { min-width: 0; }
+
+.pm-welcome-role {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #A7ABD4;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.pm-welcome-copy strong {
+  display: block;
+  margin-top: 7px;
+  font: 700 19px/1.25 'Plus Jakarta Sans', sans-serif;
+  color: #fff;
+}
+
+.pm-welcome-copy p {
+  margin: 5px 0 12px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #C9CDEF;
+}
+
+.pm-welcome-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #6D8BFF, var(--pm-royal-deep));
+  box-shadow: 0 10px 22px -8px rgba(74, 99, 231, 0.8);
+}
+
+.pm-welcome-action:active { transform: scale(0.97); }
+
+/* ---- S-curve divider into the lavender body ----------------------------- */
+.pm-curve {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-top: -1px;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.pm-body {
+  flex: 1;
+  background: var(--pm-lavender);
+  padding: 6px 18px calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---- Soft-neumorphic tile grid ------------------------------------------ */
+.pm-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pm-tile {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.62));
+  box-shadow: 0 10px 22px -10px rgba(58, 62, 120, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 13px 9px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  min-width: 0;
+  transition: transform 160ms cubic-bezier(.4, 0, .2, 1), box-shadow 160ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.pm-tile:active { transform: scale(0.96); }
+
+.pm-tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 8px 16px -6px rgba(46, 51, 118, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.pm-tile strong {
+  font: 700 11.5px/1.25 'Plus Jakarta Sans', sans-serif;
+  color: var(--pm-ink);
+  overflow-wrap: anywhere;
+}
+
+.pm-tile small { font-size: 9px; color: var(--pm-muted); }
+
+.pm-tile-active {
+  border-color: rgba(74, 99, 231, 0.55);
+  box-shadow: 0 12px 24px -10px rgba(74, 99, 231, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.pm-empty { grid-column: 1 / -1; text-align: center; color: var(--pm-muted); font-size: 12px; padding: 26px 0; }
+
+/* ---- Inner pages --------------------------------------------------------- */
+.pm-page { margin-top: 18px; }
+
+.pm-page-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pm-page-head strong { font: 700 17px 'Plus Jakarta Sans', sans-serif; color: var(--pm-ink); }
+
+.pm-back {
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--pm-royal-deep);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px -8px rgba(58, 62, 120, 0.35);
+}
+
+/* Portal pages render on the lavender surface */
+.pm-root .page,
+.pm-root .parent-page {
+  padding: 0;
+  background: transparent;
+}
+
+.pm-root .panel {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 26px -14px rgba(58, 62, 120, 0.3);
+  border-radius: 20px;
+}
+
+.pm-root .module-heading h1 { font-size: 22px; color: var(--pm-ink); }
+.pm-root .module-heading p { color: var(--pm-muted); }
+.pm-root .eyebrow { color: var(--pm-muted); }
+.pm-root .empty-state { color: var(--pm-muted); }
+
+/* ---- Curved bottom navigation ------------------------------------------- */
+.pm-bottom {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 38px -12px rgba(30, 27, 58, 0.45);
+}
+
+.pm-bottom button {
+  border: 0;
+  background: transparent;
+  color: var(--pm-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 0;
+}
+
+.pm-bottom button.active { color: var(--pm-royal-deep); }
+
+.pm-bottom-center {
+  width: 54px;
+  height: 54px;
+  margin: -26px auto 0;
+  border-radius: 50% !important;
+  background: linear-gradient(150deg, #6D8BFF, var(--pm-royal-deep)) !important;
+  color: #fff !important;
+  display: grid !important;
+  place-items: center;
+  box-shadow: 0 12px 24px -6px rgba(74, 99, 231, 0.65), 0 0 0 5px rgba(228, 230, 241, 1);
+}
+
+/* ---- Full labeled drawer -------------------------------------------------- */
+.pm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(20, 18, 44, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.pm-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 91;
+  width: min(320px, 88vw);
+  background: #F4F5FB;
+  box-shadow: -24px 0 60px -18px rgba(20, 18, 44, 0.55);
+  padding: 20px 16px 26px;
+  overflow-y: auto;
+  animation: pm-drawer-in 220ms cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes pm-drawer-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.pm-drawer-close,
+.pm-sheet .pm-drawer-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  border: 1px solid #DFE2F0;
+  background: #fff;
+  color: var(--pm-muted);
+  display: grid;
+  place-items: center;
+}
+
+.pm-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 17px 'Plus Jakarta Sans', sans-serif;
+  color: var(--pm-navy-1);
+  padding-right: 44px;
+}
+
+.pm-drawer-brand img { width: 30px; height: 30px; object-fit: contain; }
+
+.pm-drawer-label {
+  margin: 16px 0 10px;
+  color: var(--pm-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.pm-drawer-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--pm-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 12px;
+  border-radius: 12px;
+}
+
+.pm-drawer-item svg { color: #A3A8C9; flex-shrink: 0; }
+.pm-drawer-item:hover { background: rgba(74, 99, 231, 0.08); }
+.pm-drawer-item.active { background: rgba(74, 99, 231, 0.12); color: var(--pm-royal-deep); }
+.pm-drawer-item.danger { color: #C2455A; }
+
+/* ---- Profile sheet --------------------------------------------------------- */
+.pm-sheet {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 91;
+  border-radius: 24px;
+  background: #F4F5FB;
+  box-shadow: 0 24px 60px -18px rgba(20, 18, 44, 0.6);
+  padding: 24px 20px 20px;
+  text-align: center;
+  animation: pm-sheet-in 200ms cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes pm-sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.pm-sheet-avatar {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 18px 'Plus Jakarta Sans', sans-serif;
+  color: #E7E9FF;
+  background: linear-gradient(160deg, #4A4780, var(--pm-navy-1));
+  border: 3px solid rgba(122, 144, 255, 0.7);
+}
+
+.pm-sheet strong { display: block; font: 700 16px 'Plus Jakarta Sans', sans-serif; color: var(--pm-ink); }
+.pm-sheet span { display: block; margin: 3px 0 14px; font-size: 11.5px; color: var(--pm-muted); }
+
+.pm-sheet button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #DFE2F0;
+  background: #fff;
+  color: var(--pm-ink);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 9px;
+}
+
+.pm-sheet button.danger { color: #C2455A; border-color: #F0D4DA; background: #FDF4F6; }
+
+/* ---- The bridged desktop screen renders chrome-free ----------------------
+   The existing app shell inside the skin keeps only the page content: its own
+   sidebar, top bar and bottom nav are switched off here, and the skin supplies
+   the mobile chrome instead. Desktop (> 767px) never mounts the skin, so none
+   of this can affect a desktop layout or the administrator portal. */
+.pm-bridge .sidebar,
+.pm-bridge .topbar,
+.pm-bridge .mobile-bottom-nav,
+.pm-bridge .sidebar-overlay,
+.pm-bridge .mobile-menu-btn {
+  display: none !important;
+}
+
+.pm-bridge .app-shell {
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.pm-bridge .main-content {
+  height: auto;
+  overflow: visible;
+}
+
+.pm-bridge .page {
+  max-width: 100%;
+  padding: 0 0 24px;
+}
+
+/* The skin's own welcome block replaces the in-page welcome heading on phones. */
+.pm-bridge .portal-welcome-heading {
+  display: none !important;
+}
+
+.pm-header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pm-header-tools .session-switcher-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #E7E9FF;
+  max-width: 200px;
+}
+
+.pm-header-tools .session-switcher-menu {
+  right: 0;
+  color-scheme: dark;
+  z-index: 95;
+}
+
+/* Keep modals reachable above the drawer and bottom bar */
+.pm-bridge .notice-overlay {
+  z-index: 120;
+}
+
+.pm-bridge .toast {
+  left: 16px;
+  right: 16px;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  justify-content: center;
+}
+
+/* Toasts sit above the curved bottom bar */
+.pm-root .toast {
+  left: 16px;
+  right: 16px;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  justify-content: center;
+}
+
+/* ---- School Assistant on the mobile skin ---------------------------------
+   The floating launcher keeps its place, but moves up so it clears the
+   curved bottom bar, and the greeting bubble wraps inside the screen
+   instead of forcing horizontal overflow. */
+.pm-bridge .assistant-root {
+  display: flex !important;
+  right: 14px;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.pm-bridge .assistant-launcher {
+  width: 52px;
+  height: 52px;
+  box-shadow: 0 14px 30px rgba(20, 18, 44, 0.4), 0 0 0 3px rgba(228, 230, 241, 0.9);
+}
+
+.pm-bridge .assistant-panel {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 200px);
+}
+
+/* Greeting bubble: wraps to the screen width, compact thin two-line type */
+.pm-bridge .assistant-greet {
+  white-space: normal;
+  max-width: min(240px, calc(100vw - 96px));
+  padding: 6px 9px 6px 11px;
+  border-radius: 14px 14px 14px 4px;
+}
+
+.pm-bridge .assistant-greet .assistant-greet-line {
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.pm-bridge .assistant-greet .assistant-greet-sub {
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Holiday + broadcast callouts: compact and wrap cleanly on phones */
+.pm-bridge .holiday-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+
+.pm-bridge .holiday-banner-copy {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.pm-bridge .holiday-banner-copy span,
+.pm-bridge .holiday-banner-copy strong,
+.pm-bridge .holiday-banner-note {
+  overflow-wrap: anywhere;
+}
+
+.pm-bridge .holiday-banner-actions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pm-bridge .broadcast-banner-stack {
+  gap: 8px;
+  max-width: 100%;
+}
+
+.pm-bridge .broadcast-card-3d {
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.pm-bridge .broadcast-card-inner {
+  min-width: 0;
+}
+
+.pm-bridge .broadcast-card-topline {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pm-bridge .broadcast-card-title,
+.pm-bridge .broadcast-card-body,
+.pm-bridge .broadcast-card-date {
+  overflow-wrap: anywhere;
+}
+
+.pm-bridge .broadcast-card-body {
+  font-size: 11.5px;
+  line-height: 1.5;
+}

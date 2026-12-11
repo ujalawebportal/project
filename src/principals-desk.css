@@ -1,0 +1,149 @@
+/* Principal's Desk Card — classic academic welcome card */
+
+.principals-desk-card {
+  background: var(--surface, #fff);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  max-width: 640px;
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+.principals-desk-header {
+  background: linear-gradient(135deg, #0f2747 0%, #1e3a6f 100%);
+  height: 64px;
+  position: relative;
+}
+
+.principals-desk-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 24px;
+  position: relative;
+}
+
+.principals-desk-photo-wrap {
+  margin-top: -40px;
+  margin-bottom: 14px;
+  z-index: 1;
+}
+
+.principals-desk-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--surface, #fff);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.principals-desk-photo-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3a6f, #2d5398);
+  border: 4px solid var(--surface, #fff);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.principals-desk-content {
+  text-align: center;
+  width: 100%;
+}
+
+.principals-desk-eyebrow {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #1e3a6f;
+  margin-bottom: 8px;
+}
+
+.principals-desk-greeting {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary, #1a202c);
+  margin: 0 0 12px;
+  font-style: italic;
+}
+
+.principals-desk-message {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.principals-desk-message p {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #4a5568);
+  margin: 0;
+}
+
+.principals-desk-signature {
+  margin-top: 16px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.principals-desk-signature strong {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary, #1a202c);
+  font-style: italic;
+}
+
+.principals-desk-signature small {
+  font-size: 0.78rem;
+  color: var(--text-muted, #718096);
+  margin-top: 2px;
+}
+
+[data-theme='dark'] .principals-desk-card {
+  background: var(--surface, #1a2332);
+  border-color: var(--border-color, #2d3a4f);
+}
+
+[data-theme='dark'] .principals-desk-header {
+  background: linear-gradient(135deg, #0a1a33 0%, #152d52 100%);
+}
+
+[data-theme='dark'] .principals-desk-photo,
+[data-theme='dark'] .principals-desk-photo-placeholder {
+  border-color: var(--surface, #1a2332);
+}
+
+/* --text-primary / --text-secondary are undefined in the dark theme, so the
+   card would otherwise fall back to its light-theme dark ink. Pin light text. */
+[data-theme='dark'] .principals-desk-greeting,
+[data-theme='dark'] .principals-desk-signature strong {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .principals-desk-message p {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .principals-desk-signature small {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .principals-desk-eyebrow {
+  color: #8fb3e8;
+}

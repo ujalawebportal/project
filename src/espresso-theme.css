@@ -1,0 +1,2456 @@
+/* ============================================================
+   Ujala Espresso theme — a third selectable theme alongside
+   Light and Dark. Every rule here is scoped under
+   [data-theme="espresso"], so the Light and Dark themes are
+   never touched: none of their selectors match this attribute.
+   ============================================================ */
+
+[data-theme='espresso'] {
+  --accent: #e87a3e;
+  --accent-strong: #d96b27;
+  --accent-deep: #c25a1d;
+  --accent-icon: #e87a3e;
+  --accent-soft: rgba(232, 122, 62, 0.14);
+  --accent-hover: rgba(232, 122, 62, 0.08);
+  --accent-ring: rgba(232, 122, 62, 0.55);
+  --ring-glow: rgba(232, 122, 62, 0.18);
+  --accent-grad-a: #e87a3e;
+  --accent-grad-b: #b4562a;
+  --brand-accent: #e87a3e;
+  --accent-link: #f0925c;
+  --accent-bright: #f0a06a;
+  --accent-bright-bg: rgba(232, 122, 62, 0.16);
+
+  --esp-bg: #181412;
+  --esp-card: #241f1c;
+  --esp-card-2: #2a231f;
+  --esp-border: rgba(255, 255, 255, 0.08);
+  --esp-text: #ffffff;
+  --esp-muted: #a39e9a;
+  --esp-amber: #e87a3e;
+  --esp-amber-strong: #d96b27;
+  --esp-sky: #38bdf8;
+  --esp-emerald: #34d399;
+  --esp-radius: 22px;
+}
+
+/* ---- Root surface: deep espresso with warm radial glows ---- */
+[data-theme='espresso'] body,
+[data-theme='espresso'] .app-shell,
+[data-theme='espresso'] .main-content,
+[data-theme='espresso'] .sidebar {
+  background: #181412;
+}
+
+[data-theme='espresso'] .main-content {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(232, 122, 62, 0.16) 0%, rgba(180, 86, 42, 0.07) 38%, transparent 62%),
+    radial-gradient(circle at 10% 85%, rgba(217, 107, 39, 0.1) 0%, transparent 50%),
+    #181412;
+}
+
+[data-theme='espresso'] .sidebar {
+  background: linear-gradient(175deg, #221d1a 0%, #181412 78%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a39e9a;
+}
+
+/* ---- Glass cards, panels, modals ---- */
+[data-theme='espresso'] .panel,
+[data-theme='espresso'] .notice-modal,
+[data-theme='espresso'] .notice-preview,
+[data-theme='espresso'] .profile-menu,
+[data-theme='espresso'] .fee-export-menu {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%), #241f1c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='espresso'] .module-card,
+[data-theme='espresso'] .stat-card,
+[data-theme='espresso'] .tool-card,
+[data-theme='espresso'] .section-card,
+[data-theme='espresso'] .section-list-item,
+[data-theme='espresso'] .report-card {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%), #241f1c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  color: #f5f0ec;
+}
+
+[data-theme='espresso'] .module-card h3,
+[data-theme='espresso'] .report-card h2,
+[data-theme='espresso'] .panel-header h2,
+[data-theme='espresso'] .section-heading h2,
+[data-theme='espresso'] .module-heading h1 {
+  color: #ffffff;
+}
+
+[data-theme='espresso'] .module-card p,
+[data-theme='espresso'] .module-heading p,
+[data-theme='espresso'] .eyebrow,
+[data-theme='espresso'] .stat-card small,
+[data-theme='espresso'] .stat-card > div:last-child > span,
+[data-theme='espresso'] .stat-card strong {
+  color: #a39e9a;
+}
+
+[data-theme='espresso'] .stat-card strong {
+  color: #ffffff;
+}
+
+/* ---- Sidebar navigation ---- */
+[data-theme='espresso'] .brand,
+[data-theme='espresso'] .module-heading h1 {
+  color: #ffffff;
+}
+
+[data-theme='espresso'] .brand-accent {
+  color: #e87a3e;
+}
+
+[data-theme='espresso'] .nav-label {
+  color: #f0b35e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  border-bottom: 1px solid rgba(240, 179, 94, 0.22);
+  padding-bottom: 7px;
+}
+
+[data-theme='espresso'] .nav-button {
+  color: #e4ddd6;
+}
+
+[data-theme='espresso'] .nav-button:hover {
+  color: #ffffff;
+  background: rgba(232, 122, 62, 0.12);
+}
+
+[data-theme='espresso'] .nav-button.active {
+  color: #ffffff;
+  background: rgba(232, 122, 62, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(232, 122, 62, 0.28);
+}
+
+[data-theme='espresso'] .nav-button.active .nav-button-text {
+  color: #ffffff;
+}
+
+[data-theme='espresso'] .nav-button.active::before {
+  background: #e87a3e;
+}
+
+[data-theme='espresso'] .nav-icon-badge {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+[data-theme='espresso'] .nav-button.active::before {
+  background: #e87a3e;
+}
+
+[data-theme='espresso'] .nav-count {
+  background: #e87a3e;
+  color: #181412;
+}
+
+/* ---- Top bar ---- */
+[data-theme='espresso'] .topbar {
+  background: rgba(24, 20, 18, 0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='espresso'] .breadcrumb,
+[data-theme='espresso'] .breadcrumb strong {
+  color: #a39e9a;
+}
+
+[data-theme='espresso'] .breadcrumb strong {
+  color: #ffffff;
+}
+
+[data-theme='espresso'] .topbar .icon-button,
+[data-theme='espresso'] .utility-bar-btn,
+[data-theme='espresso'] .profile-button {
+  color: #cfc8c2;
+}
+
+[data-theme='espresso'] .topbar .icon-button:hover,
+[data-theme='espresso'] .utility-bar-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+[data-theme='espresso'] .utility-bar {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---- Forms, tables, pills ---- */
+[data-theme='espresso'] input,
+[data-theme='espresso'] select,
+[data-theme='espresso'] textarea {
+  background: #1e1a17;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f5f0ec;
+}
+
+[data-theme='espresso'] input::placeholder,
+[data-theme='espresso'] textarea::placeholder {
+  color: #7c736d;
+}
+
+[data-theme='espresso'] input:focus,
+[data-theme='espresso'] select:focus,
+[data-theme='espresso'] textarea:focus {
+  border-color: rgba(232, 122, 62, 0.55);
+  box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.16);
+}
+
+[data-theme='espresso'] .search-field,
+[data-theme='espresso'] .control-field select,
+[data-theme='espresso'] .control-field textarea {
+  background: #1e1a17;
+  color: #f5f0ec;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='espresso'] .search-field input {
+  background: transparent;
+  color: #f5f0ec;
+}
+
+[data-theme='espresso'] table th {
+  background: #2a231f;
+  color: #a39e9a;
+}
+
+[data-theme='espresso'] table td {
+  border-top-color: rgba(255, 255, 255, 0.07);
+  color: #e8e2dd;
+}
+
+[data-theme='espresso'] .table-wrap table {
+  background: transparent;
+}
+
+[data-theme='espresso'] .status-pill {
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+}
+
+[data-theme='espresso'] .primary-button {
+  background: linear-gradient(135deg, #e87a3e, #d96b27);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(232, 122, 62, 0.5);
+}
+
+[data-theme='espresso'] .primary-button:hover {
+  background: linear-gradient(135deg, #f0884e, #e87a3e);
+}
+
+[data-theme='espresso'] .secondary-button {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8e2dd;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='espresso'] .text-button,
+[data-theme='espresso'] .panel-link {
+  color: #f0925c;
+}
+
+[data-theme='espresso'] .toast {
+  background: #2a231f;
+  color: #f5f0ec;
+  border: 1px solid rgba(232, 122, 62, 0.4);
+}
+
+[data-theme='espresso'] .empty-state {
+  color: #a39e9a;
+}
+
+[data-theme='espresso'] .welcome-banner {
+  background: linear-gradient(115deg, #b4562a 0%, #7c3a17 55%, #3a2417 100%);
+}
+
+/* ============================================================
+   Espresso dashboard — the two-column glassmorphic layout.
+   Rendered only when the espresso theme is active.
+   ============================================================ */
+
+.esp-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .esp-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+.esp-card {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%), #241f1c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+.esp-card-amber {
+  background:
+    linear-gradient(135deg, rgba(232, 122, 62, 0.32) 0%, rgba(122, 66, 34, 0.5) 55%, rgba(36, 31, 28, 0.85) 100%),
+    #241f1c;
+  border: 1px solid rgba(232, 122, 62, 0.32);
+  border-radius: 24px;
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.esp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #e8e2dd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.esp-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+@media (max-width: 760px) {
+  .esp-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.esp-kpi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.esp-kpi-icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e87a3e;
+}
+
+.esp-kpi-label {
+  display: block;
+  font-size: 12px;
+  color: #a39e9a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.esp-kpi-value {
+  display: block;
+  font: 700 20px/1.25 'Plus Jakarta Sans';
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.esp-chart-tooltip {
+  position: absolute;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(24, 20, 18, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.esp-tooltip-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #181412;
+}
+
+.esp-pass {
+  background: linear-gradient(135deg, rgba(232, 122, 62, 0.9) 0%, rgba(150, 62, 20, 0.92) 55%, rgba(26, 21, 18, 0.96) 100%);
+  border: 1px solid rgba(253, 186, 116, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -10px rgba(232, 122, 62, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  padding: 18px;
+  animation: esp-float 4.8s ease-in-out infinite;
+}
+
+@keyframes esp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.esp-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #a39e9a;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.esp-quick:hover span.esp-quick-icon {
+  background: rgba(232, 122, 62, 0.28);
+  color: #ffffff;
+}
+
+.esp-quick-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e8e2dd;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+/* ============================================================
+   Contrast layer — espresso only. The app's base text colour is
+   a dark slate blue tuned for the light theme, and several newer
+   panels read --text / --primary / --border variables that are
+   otherwise undefined. Everything below re-maps those to warm,
+   WCAG-AA-readable values on the #181412 / #241F1C surfaces.
+   Not one of these selectors matches the Light or Dark themes.
+   ============================================================ */
+
+[data-theme='espresso'] {
+  --text: #e8e2dd;
+  --text-muted: #b8b2ae;
+  --muted: #b8b2ae;
+  --primary: #e87a3e;
+  --border: rgba(255, 255, 255, 0.1);
+  --surface: #241f1c;
+  --surface-2: #2a231f;
+}
+
+/* Base inherited text: warm light gray instead of dark slate blue */
+[data-theme='espresso'] .app-shell,
+[data-theme='espresso'] .auth-loading {
+  color: #d6d1cd;
+}
+
+[data-theme='espresso'] a {
+  color: #f0925c;
+}
+
+/* ---- Top header: role line under "Signed in" + profile menu ---- */
+[data-theme='espresso'] .profile-button strong {
+  color: #fb923c;
+}
+
+[data-theme='espresso'] .profile-button small {
+  color: #b8b2ae;
+}
+
+[data-theme='espresso'] .profile-menu strong {
+  color: #ffffff;
+}
+
+[data-theme='espresso'] .profile-menu span {
+  color: #b8b2ae;
+}
+
+[data-theme='espresso'] .crumb-separator {
+  color: #7c736d;
+}
+
+/* ---- Tailwind dark-text utilities remapped (espresso scope only) ---- */
+/* Secondary muted text */
+[data-theme='espresso'] .text-slate-400,
+[data-theme='espresso'] .text-slate-500,
+[data-theme='espresso'] .text-slate-600 {
+  color: #b8b2ae;
+}
+
+/* Primary body text that was dark slate/gray on light backgrounds */
+[data-theme='espresso'] .text-slate-700,
+[data-theme='espresso'] .text-slate-800,
+[data-theme='espresso'] .text-slate-900,
+[data-theme='espresso'] .text-gray-700,
+[data-theme='espresso'] .text-gray-800,
+[data-theme='espresso'] .text-gray-900 {
+  color: #d6d1cd;
+}
+
+/* Dark blue / indigo accent text, links and counts -> warm amber */
+[data-theme='espresso'] .text-blue-600,
+[data-theme='espresso'] .text-blue-700,
+[data-theme='espresso'] .text-blue-800,
+[data-theme='espresso'] .text-blue-900,
+[data-theme='espresso'] .text-indigo-600,
+[data-theme='espresso'] .text-indigo-700,
+[data-theme='espresso'] .text-sky-700 {
+  color: #fb923c;
+}
+
+/* Light slate stays readable on the dark surface — keep but warm it */
+[data-theme='espresso'] .text-slate-300 {
+  color: #e8e2dd;
+}
+
+/* ---- Inbox tabs (Messages / Appointments) ---- */
+[data-theme='espresso'] .inbox-tab {
+  color: #b8b2ae;
+}
+
+[data-theme='espresso'] .inbox-tab:hover {
+  color: #e8e2dd;
+}
+
+[data-theme='espresso'] .inbox-tab.active {
+  color: #fb923c;
+  border-bottom-color: #fb923c;
+}
+
+/* ---- Table details that were tuned for the light theme ---- */
+[data-theme='espresso'] .muted-cell,
+[data-theme='espresso'] td small,
+[data-theme='espresso'] .result-count {
+  color: #b8b2ae;
+}
+
+[data-theme='espresso'] .table-student strong {
+  color: #ffffff;
+}
+
+[data-theme='espresso'] .settings-link {
+  color: #a39e9a;
+}
+
+/* ---- Diary / audit badges tuned for dark surfaces ---- */
+[data-theme='espresso'] .diary-pill-homework { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+[data-theme='espresso'] .diary-pill-test { background: rgba(217, 119, 6, 0.22); color: #fcd34d; }
+[data-theme='espresso'] .diary-audit-badge.diary-praise { color: #fde047; }
+[data-theme='espresso'] .diary-audit-badge.diary-warning { color: #fca5a5; }
+[data-theme='espresso'] .diary-audit-badge.diary-fine { color: #d1d5db; }
+[data-theme='espresso'] .diary-missing-active { color: #fbbf24; }
+[data-theme='espresso'] .diary-fine-note { background: rgba(217, 119, 6, 0.18); color: #fcd34d; }
+[data-theme='espresso'] .diary-board-crown { color: #fde047; }
+[data-theme='espresso'] .diary-verify-btn { color: #5eead4; }
+
+/* ---- Appearance swatch card text ---- */
+[data-theme='espresso'] .appearance-swatch {
+  color: #e8e2dd;
+}
+
+[data-theme='espresso'] .appearance-swatch small {
+  color: #b8b2ae;
+}
+
+/* ============================================================
+   Form layer — espresso only. Every input, select, textarea,
+   date picker, search field, custom picker and dropdown popover
+   gets a soft dark espresso surface with warm borders and amber
+   focus glow. The html prefix raises specificity above the
+   light-theme component rules (.form-grid input, .control-field
+   select, …) without modifying any of them.
+   ============================================================ */
+
+[data-theme='espresso'] {
+  color-scheme: dark;
+  --esp-input-bg: #26201d;
+  --esp-input-border: rgba(255, 255, 255, 0.12);
+  --esp-input-text: #f3efea;
+  --esp-hint: #9e9690;
+}
+
+/* ---- Raw controls (checked boxes/radios keep native drawing) ---- */
+html[data-theme='espresso'] input:not([type='checkbox']):not([type='radio']),
+html[data-theme='espresso'] select,
+html[data-theme='espresso'] textarea {
+  background-color: #26201d !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f3efea !important;
+  border-radius: 12px;
+  caret-color: #e87a3e;
+}
+
+html[data-theme='espresso'] input::placeholder,
+html[data-theme='espresso'] textarea::placeholder {
+  color: #9e9690 !important;
+  opacity: 1;
+}
+
+html[data-theme='espresso'] input:focus,
+html[data-theme='espresso'] select:focus,
+html[data-theme='espresso'] textarea:focus,
+html[data-theme='espresso'] .search-field:focus-within,
+html[data-theme='espresso'] .staff-picker-field:focus-within,
+html[data-theme='espresso'] .teacher-picker-field:focus-within,
+html[data-theme='espresso'] .fee-scan-field:focus-within {
+  border-color: rgba(232, 122, 62, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.16) !important;
+  outline: none;
+}
+
+/* ---- Checkboxes and radios ---- */
+html[data-theme='espresso'] input[type='checkbox'],
+html[data-theme='espresso'] input[type='radio'] {
+  accent-color: #e87a3e;
+}
+
+/* ---- Date pickers: dark calendar popup + amber picker icon ---- */
+html[data-theme='espresso'] input[type='date'],
+html[data-theme='espresso'] input[type='time'],
+html[data-theme='espresso'] input[type='datetime-local'] {
+  color-scheme: dark;
+}
+
+html[data-theme='espresso'] input[type='date']::-webkit-calendar-picker-indicator,
+html[data-theme='espresso'] input[type='time']::-webkit-calendar-picker-indicator,
+html[data-theme='espresso'] input[type='datetime-local']::-webkit-calendar-picker-indicator {
+  filter: invert(0.82) sepia(0.45) saturate(4) hue-rotate(-18deg);
+  cursor: pointer;
+}
+
+/* ---- Native dropdown lists are never harsh white ---- */
+html[data-theme='espresso'] select option,
+html[data-theme='espresso'] select optgroup {
+  background-color: #241f1c;
+  color: #f3efea;
+}
+
+/* ---- Composite field wrappers: dark surface, inner input stays
+        transparent so the wrapper provides the surface ---- */
+html[data-theme='espresso'] .search-field,
+html[data-theme='espresso'] .staff-picker-field,
+html[data-theme='espresso'] .teacher-picker-field,
+html[data-theme='espresso'] .fee-scan-field {
+  background: #26201d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #9e9690;
+}
+
+html[data-theme='espresso'] .search-field input,
+html[data-theme='espresso'] .staff-picker-field input,
+html[data-theme='espresso'] .teacher-picker-field input,
+html[data-theme='espresso'] .fee-scan-field input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #f3efea !important;
+}
+
+html[data-theme='espresso'] .search-field input::placeholder,
+html[data-theme='espresso'] .fee-scan-field input::placeholder {
+  color: #9e9690 !important;
+}
+
+html[data-theme='espresso'] .staff-picker-clear,
+html[data-theme='espresso'] .staff-picker-toggle,
+html[data-theme='espresso'] .teacher-picker-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .staff-picker-clear:hover,
+html[data-theme='espresso'] .staff-picker-toggle:hover,
+html[data-theme='espresso'] .teacher-picker-toggle:hover {
+  background: rgba(232, 122, 62, 0.18);
+  color: #fb923c;
+}
+
+/* ---- Custom dropdown popovers (listboxes): dark, warm hover ---- */
+html[data-theme='espresso'] .staff-picker-list,
+html[data-theme='espresso'] .teacher-picker-list {
+  background: #241f1c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='espresso'] .staff-picker-option,
+html[data-theme='espresso'] .teacher-picker-option {
+  color: #e8e2dd;
+}
+
+html[data-theme='espresso'] .staff-picker-option:hover,
+html[data-theme='espresso'] .staff-picker-option.active,
+html[data-theme='espresso'] .teacher-picker-option:hover,
+html[data-theme='espresso'] .teacher-picker-option.active {
+  background: rgba(232, 122, 62, 0.14);
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .staff-picker-option.chosen {
+  color: #fb923c;
+  font-weight: 700;
+}
+
+html[data-theme='espresso'] .staff-picker-empty,
+html[data-theme='espresso'] .teacher-picker-empty {
+  color: #9e9690;
+}
+
+/* ---- Form scaffolding: labels, hints, group boxes ---- */
+html[data-theme='espresso'] .form-grid label,
+html[data-theme='espresso'] .prefix-field > label,
+html[data-theme='espresso'] .get-field > label,
+html[data-theme='espresso'] .dropdown-add-field,
+html[data-theme='espresso'] .detail-search-grid label,
+html[data-theme='espresso'] .fee-form-group-label,
+html[data-theme='espresso'] .form-section-title {
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .form-heading h2 {
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .fee-form-group {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme='espresso'] .att-filter-check {
+  background: #26201d;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #c7c1bc;
+}
+
+html[data-theme='espresso'] .record-navigation button {
+  background: #26201d;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .close-button {
+  background: rgba(255, 255, 255, 0.06);
+  color: #c7c1bc;
+}
+
+/* ---- Segmented selects (used as status pickers) ---- */
+html[data-theme='espresso'] .segmented-control button {
+  background: #26201d;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .segmented-control button:hover {
+  border-color: rgba(232, 122, 62, 0.45);
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .segmented-control button.selected {
+  background: rgba(232, 122, 62, 0.16);
+  border-color: rgba(232, 122, 62, 0.55);
+  color: #fb923c;
+  box-shadow: inset 0 0 0 1px rgba(232, 122, 62, 0.4);
+}
+
+/* ---- Admission photo drop-in: no bright card glare ---- */
+html[data-theme='espresso'] .admission-photo {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(232, 122, 62, 0.35);
+}
+
+html[data-theme='espresso'] .photo-placeholder {
+  background: rgba(255, 255, 255, 0.05);
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .admission-photo-copy > span {
+  color: #b8b2ae;
+}
+
+/* ============================================================
+   Refinement layer — header pills, cards, tab bars, banners,
+   Wall of Fame, dashboard width and the attendance calendar.
+   Scoped strictly to the espresso theme.
+   ============================================================ */
+
+/* ---- Top header action buttons: dark espresso pills ---- */
+html[data-theme='espresso'] .utility-bar {
+  border-left-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme='espresso'] .utility-bar-btn {
+  background: #26201d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e8e2dd;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme='espresso'] .utility-bar-btn:hover {
+  background: #2b2420;
+  border-color: rgba(232, 122, 62, 0.45);
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .utility-bar-btn svg {
+  color: #e87a3e;
+}
+
+/* ---- Sub-navigation tab bars (Daily Attendance, Homework, Staff Management) ---- */
+html[data-theme='espresso'] .att-tabs {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+html[data-theme='espresso'] .att-tab {
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .att-tab:hover {
+  color: #fb923c;
+  background: rgba(232, 122, 62, 0.08);
+}
+
+html[data-theme='espresso'] .att-tab.active {
+  background: #2b2420;
+  border-color: rgba(232, 122, 62, 0.45);
+  color: #fb923c;
+  box-shadow: inset 0 0 0 1px rgba(232, 122, 62, 0.3), 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='espresso'] .att-tab.active .att-tab-label small {
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .att-tab-count {
+  background: rgba(232, 122, 62, 0.16);
+  color: #fb923c;
+}
+
+/* ---- Filter / status pills: "All 0", "Active 0", "Inactive / Pass Out 0" ---- */
+html[data-theme='espresso'] .att-pill,
+html[data-theme='espresso'] .cal-filter-toggle {
+  background: #26201d;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .att-pill:hover,
+html[data-theme='espresso'] .cal-filter-toggle:hover {
+  border-color: rgba(232, 122, 62, 0.45);
+  color: #fb923c;
+  background: #2b2420;
+}
+
+html[data-theme='espresso'] .att-pill.on,
+html[data-theme='espresso'] .cal-filter-toggle.on {
+  border-color: rgba(232, 122, 62, 0.55);
+  color: #fb923c;
+  background: rgba(232, 122, 62, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(232, 122, 62, 0.4);
+}
+
+html[data-theme='espresso'] .cal-filter-toggle b {
+  background: #e87a3e;
+  color: #181412;
+}
+
+html[data-theme='espresso'] .cal-filter-summary,
+html[data-theme='espresso'] .cal-filter-summary b {
+  color: #a39e9a;
+}
+
+html[data-theme='espresso'] .cal-filter-summary b {
+  color: #e8e2dd;
+}
+
+/* ---- KPI stat cards and roster stat boxes ---- */
+html[data-theme='espresso'] .att-stat,
+html[data-theme='espresso'] .att-roster-stat {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='espresso'] .att-stat:hover,
+html[data-theme='espresso'] .att-roster-stat:hover {
+  border-color: rgba(232, 122, 62, 0.35);
+}
+
+html[data-theme='espresso'] .att-stat-label,
+html[data-theme='espresso'] .att-roster-stat span {
+  color: #a39e9a;
+}
+
+html[data-theme='espresso'] .att-stat strong,
+html[data-theme='espresso'] .att-roster-stat strong {
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .att-stat strong small,
+html[data-theme='espresso'] .att-stat-foot {
+  color: #8f8880;
+}
+
+html[data-theme='espresso'] .att-stat.present strong { color: #34d399; }
+html[data-theme='espresso'] .att-stat.absent strong { color: #f87171; }
+html[data-theme='espresso'] .att-stat.late strong { color: #fbbf24; }
+
+html[data-theme='espresso'] .att-stat-icon.sky { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+html[data-theme='espresso'] .att-stat-icon.green { background: rgba(52, 211, 153, 0.14); color: #34d399; }
+html[data-theme='espresso'] .att-stat-icon.coral { background: rgba(248, 113, 113, 0.14); color: #f87171; }
+html[data-theme='espresso'] .att-stat-icon.amber { background: rgba(251, 191, 36, 0.14); color: #fbbf24; }
+
+html[data-theme='espresso'] .att-roster-stat.present strong { color: #34d399; }
+html[data-theme='espresso'] .att-roster-stat.absent strong { color: #f87171; }
+html[data-theme='espresso'] .att-roster-stat.late strong { color: #fbbf24; }
+html[data-theme='espresso'] .att-roster-stat.leave strong { color: #93c5fd; }
+
+/* ---- Class submission cards ---- */
+html[data-theme='espresso'] .att-submission {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+html[data-theme='espresso'] .att-submission:hover {
+  border-color: rgba(232, 122, 62, 0.4);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme='espresso'] .att-submission.done { background: rgba(52, 211, 153, 0.07); border-color: rgba(52, 211, 153, 0.28); }
+html[data-theme='espresso'] .att-submission.pending { background: rgba(232, 122, 62, 0.07); border-color: rgba(232, 122, 62, 0.28); }
+
+html[data-theme='espresso'] .att-submission-name strong { color: #f3efea; }
+html[data-theme='espresso'] .att-submission-name small { color: #a39e9a; }
+
+html[data-theme='espresso'] .att-submission-marks em.present { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+html[data-theme='espresso'] .att-submission-marks em.absent { background: rgba(248, 113, 113, 0.16); color: #f87171; }
+html[data-theme='espresso'] .att-submission-marks em.late { background: rgba(251, 191, 36, 0.16); color: #fbbf24; }
+html[data-theme='espresso'] .att-submission-marks em.leave { background: rgba(147, 197, 253, 0.16); color: #93c5fd; }
+
+html[data-theme='espresso'] .att-submission-state.done { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+html[data-theme='espresso'] .att-submission-state.pending { background: rgba(232, 122, 62, 0.16); color: #fb923c; }
+
+/* ---- Alert and error banners: dark espresso glass instead of pale boxes ---- */
+html[data-theme='espresso'] .fee-alert,
+html[data-theme='espresso'] .send-notice-error {
+  background: rgba(248, 113, 113, 0.09);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #f2a9a2;
+}
+
+html[data-theme='espresso'] .att-range-error {
+  background: rgba(248, 113, 113, 0.09);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #f2a9a2;
+}
+
+html[data-theme='espresso'] .att-offday-banner {
+  background: rgba(232, 122, 62, 0.09);
+  border-color: rgba(232, 122, 62, 0.35);
+  color: #f0c9a8;
+}
+
+html[data-theme='espresso'] .att-offday-banner strong { color: #fbd7b8; }
+html[data-theme='espresso'] .att-offday-banner small { color: #c7c1bc; }
+
+/* ---- Panel headings on dark glass ---- */
+html[data-theme='espresso'] .panel-header h2,
+html[data-theme='espresso'] .att-submissions-head strong {
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .panel-subtitle,
+html[data-theme='espresso'] .att-submissions-head small,
+html[data-theme='espresso'] .cal-empty {
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .att-submissions {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Wall of Fame: dark espresso glass cards ---- */
+html[data-theme='espresso'] .wall-of-fame-card {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%), #241f1c;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme='espresso'] .wall-of-fame-card:hover {
+  box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.6);
+  border-color: rgba(232, 122, 62, 0.35);
+}
+
+html[data-theme='espresso'] .wall-of-fame-photo {
+  background: #2a231f;
+  color: #e87a3e;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 2px rgba(232, 122, 62, 0.45), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme='espresso'] .wall-of-fame-body strong { color: #ffffff; }
+html[data-theme='espresso'] .wall-of-fame-body span { color: #fb923c; }
+html[data-theme='espresso'] .wall-of-fame-body p { color: #b8b2ae; }
+
+html[data-theme='espresso'] .wall-of-fame-badge {
+  background: rgba(232, 122, 62, 0.14);
+  color: #fb923c;
+  border-color: rgba(232, 122, 62, 0.4);
+}
+
+html[data-theme='espresso'] .wall-of-fame-editor-photo > span:first-child,
+html[data-theme='espresso'] .wall-of-fame-editor-photo img:first-child {
+  background: #2a231f;
+  border-color: rgba(232, 122, 62, 0.4);
+  color: #e87a3e;
+}
+
+/* ---- Dashboard: fill the viewport, no dead space on the right ---- */
+[data-theme='espresso'] .dashboard-page {
+  max-width: none;
+  width: 100%;
+}
+
+[data-theme='espresso'] .esp-page {
+  align-items: stretch;
+  width: 100%;
+}
+
+[data-theme='espresso'] .esp-page > .flex.flex-col {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ---- Compact professional attendance calendar ---- */
+html[data-theme='espresso'] .cal-grid-weekdays { gap: 5px; }
+html[data-theme='espresso'] .cal-grid-weekdays span {
+  color: #8f8880;
+}
+
+html[data-theme='espresso'] .cal-grid-cells { gap: 5px; }
+
+html[data-theme='espresso'] .cal-cell {
+  aspect-ratio: auto;
+  height: 34px;
+  border-radius: 8px;
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #e8e2dd;
+  font-size: 11.5px;
+}
+
+html[data-theme='espresso'] .cal-cell.blank {
+  background: transparent;
+  border-color: transparent;
+}
+
+html[data-theme='espresso'] .cal-cell:hover {
+  transform: none;
+  border-color: rgba(232, 122, 62, 0.5);
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='espresso'] .cal-cell.working {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #e8e2dd;
+}
+
+html[data-theme='espresso'] .cal-cell.off {
+  background: #2a231f;
+  border-color: rgba(232, 122, 62, 0.22);
+  color: #f0a06a;
+}
+
+html[data-theme='espresso'] .cal-cell.special {
+  background: rgba(232, 122, 62, 0.12);
+  border-color: rgba(232, 122, 62, 0.4);
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .cal-cell.today {
+  box-shadow: inset 0 0 0 2px #e87a3e;
+  border-color: #e87a3e;
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .cal-cell-dot {
+  opacity: .85;
+}
+
+html[data-theme='espresso'] .cal-grid-legend {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='espresso'] .cal-grid-legend span {
+  color: #a39e9a;
+}
+
+html[data-theme='espresso'] .swatch.working { background: #241f1c; border-color: rgba(255, 255, 255, 0.2); }
+html[data-theme='espresso'] .swatch.off { background: #2a231f; border-color: rgba(232, 122, 62, 0.35); }
+html[data-theme='espresso'] .swatch.special { background: rgba(232, 122, 62, 0.16); border-color: rgba(232, 122, 62, 0.5); }
+
+html[data-theme='espresso'] .cal-grid-head strong {
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .cal-grid-note {
+  color: #a39e9a;
+}
+
+/* ============================================================
+   Module sweep — Staff Management, Fees, Finance, Reports,
+   System Setup and Utility. Espresso scope only.
+   ============================================================ */
+
+/* ---- Staff Management: KPI count cards ---- */
+html[data-theme='espresso'] .admin-stats { gap: 12px; }
+
+html[data-theme='espresso'] .admin-stat {
+  background: #241f1c;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #b8b2ae;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='espresso'] .admin-stat strong {
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .admin-stat svg { color: #e87a3e; }
+
+html[data-theme='espresso'] .admin-stat-teacher svg,
+html[data-theme='espresso'] .admin-stat-assistant svg,
+html[data-theme='espresso'] .admin-stat-accountant svg,
+html[data-theme='espresso'] .admin-stat-admin svg,
+html[data-theme='espresso'] .admin-stat-suspended svg { color: #fb923c; }
+
+/* ---- Staff Management: "All staff / Active / Inactive" pills ---- */
+html[data-theme='espresso'] .pending-tab {
+  background: #26201d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .pending-tab:hover {
+  border-color: rgba(232, 122, 62, 0.45);
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .pending-tab.active {
+  background: rgba(232, 122, 62, 0.14);
+  border-color: rgba(232, 122, 62, 0.55);
+  color: #fb923c;
+  box-shadow: inset 0 0 0 1px rgba(232, 122, 62, 0.35);
+}
+
+html[data-theme='espresso'] .pending-tab-count {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8e2dd;
+}
+
+html[data-theme='espresso'] .pending-tab.active .pending-tab-count {
+  background: #e87a3e;
+  color: #181412;
+}
+
+html[data-theme='espresso'] .staff-scope-hint,
+html[data-theme='espresso'] .staff-tab-note {
+  color: #a39e9a;
+}
+
+/* ---- Payroll stat tiles, leave cards and payroll modals ---- */
+html[data-theme='espresso'] .payroll-stat {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html[data-theme='espresso'] .payroll-stat strong { color: #ffffff; }
+html[data-theme='espresso'] .payroll-stat span { color: #a39e9a; }
+html[data-theme='espresso'] .payroll-stat svg { color: #e87a3e; }
+html[data-theme='espresso'] .payroll-stat.wide strong { color: #fb923c; }
+
+html[data-theme='espresso'] .payroll-name strong { color: #ffffff; }
+html[data-theme='espresso'] .payroll-name small,
+html[data-theme='espresso'] .payroll-summary,
+html[data-theme='espresso'] .payroll-modal-sub { color: #b8b2ae; }
+html[data-theme='espresso'] .payroll-net { color: #fb923c; }
+
+html[data-theme='espresso'] .leave-card {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.10);
+  color: #e8e2dd;
+}
+
+html[data-theme='espresso'] .leave-card strong { color: #ffffff; }
+html[data-theme='espresso'] .leave-card small,
+html[data-theme='espresso'] .leave-card span { color: #a39e9a; }
+html[data-theme='espresso'] .leave-card-icon { background: rgba(232, 122, 62, 0.14); color: #fb923c; }
+
+/* ---- Fee module surfaces ---- */
+html[data-theme='espresso'] .fee-card {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html[data-theme='espresso'] .fee-card-head,
+html[data-theme='espresso'] .fee-section { border-bottom-color: rgba(255, 255, 255, 0.08); }
+
+html[data-theme='espresso'] .fee-card h2,
+html[data-theme='espresso'] .fee-card h3,
+html[data-theme='espresso'] .fee-card-head strong,
+html[data-theme='espresso'] .fee-kpi strong { color: #ffffff; }
+
+html[data-theme='espresso'] .fee-card-head small,
+html[data-theme='espresso'] .fee-sub,
+html[data-theme='espresso'] .fee-hint,
+html[data-theme='espresso'] .fee-empty,
+html[data-theme='espresso'] .fee-note,
+html[data-theme='espresso'] .fin-hint { color: #b8b2ae; }
+
+html[data-theme='espresso'] .fee-kpi {
+  background: #2a231f;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html[data-theme='espresso'] .fee-kpi span,
+html[data-theme='espresso'] .fee-kpi small { color: #a39e9a; }
+
+html[data-theme='espresso'] .fee-link,
+html[data-theme='espresso'] .fee-row-actions button { color: #f0925c; }
+
+html[data-theme='espresso'] .fee-mono { color: #f3efea; }
+
+html[data-theme='espresso'] .fee-status,
+html[data-theme='espresso'] .fee-quick-pick { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.10); }
+
+html[data-theme='espresso'] .fee-quick-pick-name strong { color: #ffffff; }
+html[data-theme='espresso'] .fee-quick-pick-meta { color: #a39e9a; }
+
+html[data-theme='espresso'] .fee-error {
+  background: rgba(248, 113, 113, 0.09);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #f2a9a2;
+}
+
+html[data-theme='espresso'] .fee-filters { border-color: rgba(255, 255, 255, 0.08); }
+
+html[data-theme='espresso'] .fee-readonly { color: #c7c1bc; }
+
+/* Stray Tailwind-light utilities inside the target modules */
+html[data-theme='espresso'] textarea.bg-white,
+html[data-theme='espresso'] input.bg-white,
+html[data-theme='espresso'] select.bg-white { background-color: #26201d !important; color: #f3efea !important; }
+
+[data-theme='espresso'] .border-slate-200 { border-color: rgba(255, 255, 255, 0.10); }
+[data-theme='espresso'] .border-sky-400,
+[data-theme='espresso'] .border-sky-500 { border-color: rgba(232, 122, 62, 0.5); }
+[data-theme='espresso'] .text-amber-600 { color: #fbbf24; }
+
+/* ---- Utility / Reports / System Setup shared bits ---- */
+html[data-theme='espresso'] .table-toolbar { border-bottom-color: rgba(255, 255, 255, 0.08); }
+html[data-theme='espresso'] .admin-header { border-bottom-color: rgba(255, 255, 255, 0.08); }
+html[data-theme='espresso'] .admin-header h1,
+html[data-theme='espresso'] .admin-header h2 { color: #ffffff; }
+html[data-theme='espresso'] .admin-header p { color: #b8b2ae; }
+
+/* ============================================================
+   Deep sweep — certificate module, fee tab bar, KPI figures
+   and a global catch-all. Espresso scope only.
+   ============================================================ */
+
+/* ---- Fee Management: sub-navigation bar + active pill ---- */
+html[data-theme='espresso'] .fee-tabs {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html[data-theme='espresso'] .fee-tab {
+  color: #c7c1bc;
+}
+
+html[data-theme='espresso'] .fee-tab:hover {
+  background: #2a231f;
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .fee-tab.on {
+  background: #e87a3e;
+  color: #ffffff;
+  box-shadow: 0 4px 14px -4px rgba(232, 122, 62, 0.5);
+}
+
+/* ---- Fee Management: KPI icon badges + bright figures ---- */
+html[data-theme='espresso'] .fee-kpi-icon,
+html[data-theme='espresso'] .fee-kpi.mint .fee-kpi-icon,
+html[data-theme='espresso'] .fee-kpi.sky .fee-kpi-icon,
+html[data-theme='espresso'] .fee-kpi.sun .fee-kpi-icon,
+html[data-theme='espresso'] .fee-kpi.coral .fee-kpi-icon {
+  background: rgba(232, 122, 62, 0.14);
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .fee-kpi strong,
+html[data-theme='espresso'] .fee-kpi strong.text-slate-900 {
+  color: #ffffff !important;
+}
+
+/* ---- Issue Certificate: KPI cards + soft dark icon badges ---- */
+html[data-theme='espresso'] .cert-stat-card,
+html[data-theme='espresso'] .cert-stat-card.pending,
+html[data-theme='espresso'] .cert-stat-card.approved {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='espresso'] .cert-stat-card strong { color: #ffffff; }
+html[data-theme='espresso'] .cert-stat-card > span { color: #c7c1bc; }
+html[data-theme='espresso'] .cert-stat-card small { color: #a39e9a; }
+
+html[data-theme='espresso'] .cert-stat-icon.blue,
+html[data-theme='espresso'] .cert-stat-icon.amber,
+html[data-theme='espresso'] .cert-stat-icon.green,
+html[data-theme='espresso'] .cert-stat-icon.slate {
+  background: rgba(232, 122, 62, 0.14);
+  color: #fb923c;
+}
+
+/* ---- Issue Certificate: panel headings ---- */
+html[data-theme='espresso'] .cert-panel-head h4 {
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .cert-panel-head p {
+  color: #b8b2ae;
+}
+
+/* ---- Issue Certificate: "All / Active / Inactive" filter pills ---- */
+html[data-theme='espresso'] .cert-status-tab {
+  background: #2a231f;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #c7c1bc;
+}
+
+html[data-theme='espresso'] .cert-status-tab b { color: #a39e9a; }
+
+html[data-theme='espresso'] .cert-status-tab:hover {
+  border-color: rgba(232, 122, 62, 0.5);
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .cert-status-tab.active {
+  background: rgba(232, 122, 62, 0.14);
+  border-color: #e87a3e;
+  color: #fb923c;
+  box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.16);
+}
+
+html[data-theme='espresso'] .cert-status-tab.active b {
+  background: #e87a3e;
+  border-radius: 999px;
+  color: #181412;
+  padding: 1px 7px;
+}
+
+/* ---- Issue Certificate: BORDER STYLE box + option buttons ---- */
+html[data-theme='espresso'] .cert-style-bar {
+  background: #1e1916;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html[data-theme='espresso'] .cert-style-label { color: #a39e9a; }
+
+html[data-theme='espresso'] .cert-border-option {
+  background: #2a231f;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #c7c1bc;
+}
+
+html[data-theme='espresso'] .cert-border-option strong { color: #f3efea; }
+html[data-theme='espresso'] .cert-border-option:hover { border-color: rgba(232, 122, 62, 0.5); color: #fb923c; }
+
+html[data-theme='espresso'] .cert-border-option.selected {
+  background: rgba(232, 122, 62, 0.12);
+  border-color: #e87a3e;
+  color: #fb923c;
+  box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.18);
+}
+
+html[data-theme='espresso'] .cert-border-option.selected strong { color: #fb923c; }
+html[data-theme='espresso'] .cert-border-swatch { background: #ffffff; border-color: #94a3b8; }
+
+/* Certificate type option buttons in the details form */
+html[data-theme='espresso'] .cert-type-option {
+  background: #2a231f;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme='espresso'] .cert-type-option strong { color: #f3efea; }
+html[data-theme='espresso'] .cert-type-option small { color: #a39e9a; }
+html[data-theme='espresso'] .cert-type-option:hover { border-color: rgba(232, 122, 62, 0.5); }
+
+html[data-theme='espresso'] .cert-type-option.selected {
+  background: rgba(232, 122, 62, 0.12);
+  border-color: #e87a3e;
+  box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.18);
+}
+
+html[data-theme='espresso'] .cert-type-option.selected strong { color: #fb923c; }
+
+/* Student picker rows */
+html[data-theme='espresso'] .cert-student-row.selected {
+  background: rgba(232, 122, 62, 0.10);
+  border-color: rgba(232, 122, 62, 0.45);
+}
+
+/* ---- Global catch-all: no stray white surfaces or dark-blue text.
+   The attribute selectors below intentionally only ever apply while
+   the espresso theme attribute is on the root element. ---- */
+html[data-theme='espresso'] [class*="bg-white"] { background-color: #241f1c !important; }
+html[data-theme='espresso'] [class*="bg-slate-50"],
+html[data-theme='espresso'] [class*="bg-gray-50"],
+html[data-theme='espresso'] [class*="bg-gray-100"],
+html[data-theme='espresso'] [class*="bg-slate-100"] { background-color: #2a231f !important; }
+html[data-theme='espresso'] [class*="from-white"] { --tw-gradient-from: #241f1c !important; }
+
+html[data-theme='espresso'] [class*="text-slate-8"],
+html[data-theme='espresso'] [class*="text-slate-9"],
+html[data-theme='espresso'] [class*="text-gray-8"],
+html[data-theme='espresso'] [class*="text-gray-9"],
+html[data-theme='espresso'] [class*="text-blue-9"] { color: #ffffff !important; }
+
+/* Inline hard-coded figures (style={{ }}) can beat class rules */
+html[data-theme='espresso'] .fee-kpi strong[style],
+html[data-theme='espresso'] .cert-stat-card strong[style] {
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   Approval Center — espresso scope only.
+   ============================================================ */
+
+/* ---- Category tiles ---- */
+html[data-theme='espresso'] .approval-tile {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='espresso'] .approval-tile:hover {
+  border-color: rgba(232, 122, 62, 0.4);
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme='espresso'] .approval-tile.is-active {
+  background: #2a231f;
+  border-color: #e87a3e;
+  box-shadow: 0 0 0 1px rgba(232, 122, 62, 0.35), 0 0 24px rgba(232, 122, 62, 0.14);
+}
+
+html[data-theme='espresso'] .approval-tile.has-work .approval-tile-body strong {
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .approval-tile.has-work .approval-tile-icon {
+  background: rgba(232, 122, 62, 0.12);
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .approval-tile-icon {
+  background: rgba(232, 122, 62, 0.12);
+  color: #d6d1cd;
+}
+
+html[data-theme='espresso'] .approval-tile-body strong {
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .approval-tile-body small {
+  color: #c7c1bc;
+}
+
+/* ---- Queue panel heading + "All clear" pill ---- */
+html[data-theme='espresso'] .approval-panel-head h2 {
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .approval-panel-head p {
+  color: #b8b2ae;
+}
+
+html[data-theme='espresso'] .approval-all-clear {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+/* ---- Queue rows ---- */
+html[data-theme='espresso'] .approval-row {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+html[data-theme='espresso'] .approval-row:hover {
+  background: #2a231f;
+  border-color: rgba(232, 122, 62, 0.35);
+}
+
+html[data-theme='espresso'] .approval-row-main strong { color: #f3efea; }
+html[data-theme='espresso'] .approval-row-sub { color: #b8b2ae; }
+html[data-theme='espresso'] .approval-row-meta { color: #c7c1bc; }
+html[data-theme='espresso'] .approval-row-foot { color: #a39e9a; }
+
+html[data-theme='espresso'] .approval-warning {
+  background: rgba(232, 122, 62, 0.12);
+  border-color: rgba(232, 122, 62, 0.35);
+  color: #f0c9a8;
+}
+
+/* ---- Error banner: dark warm glass instead of pale pink ---- */
+html[data-theme='espresso'] .approval-banner.error {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f2a9a2;
+}
+
+/* ---- Stray dark-slate heading inside the queue card ---- */
+html[data-theme='espresso'] .approval-panel .text-slate-800,
+html[data-theme='espresso'] .approval-panel h4 {
+  color: #ffffff;
+}
+
+/* ============================================================
+   My Sticky Notes widget — espresso scope only.
+   ============================================================ */
+
+html[data-theme='espresso'] .sticky-notes-widget {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%), #241f1c;
+  border-color: rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme='espresso'] .sticky-notes-title h3 {
+  color: #ffffff;
+}
+
+html[data-theme='espresso'] .sticky-notes-title svg {
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .sticky-count {
+  background: #e87a3e;
+  color: #181412;
+}
+
+/* "+ Add Note" action: warm amber pill */
+html[data-theme='espresso'] .sticky-add-btn {
+  background: rgba(232, 122, 62, 0.14);
+  border: 1px solid rgba(232, 122, 62, 0.4);
+  color: #fb923c;
+  border-radius: 999px;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+html[data-theme='espresso'] .sticky-add-btn:hover {
+  background: rgba(232, 122, 62, 0.24);
+  border-color: rgba(251, 146, 60, 0.6);
+  color: #fdba74;
+}
+
+html[data-theme='espresso'] .sticky-empty {
+  color: #a8a29e;
+}
+
+/* Inline composer */
+html[data-theme='espresso'] .sticky-note-form {
+  background: #1e1916;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html[data-theme='espresso'] .sticky-alarm-field svg {
+  color: #a39e9a;
+}
+
+html[data-theme='espresso'] .sticky-color-dot.selected {
+  border-color: #e87a3e;
+  box-shadow: 0 0 0 2px #241f1c, 0 0 0 4px #e87a3e;
+}
+
+/* Note cards: inline pastel backgrounds forced to dark warm glass */
+html[data-theme='espresso'] .sticky-note-card {
+  background: #2a231f !important;
+  border-left: 4px solid #e87a3e !important;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='espresso'] .sticky-note-card:hover {
+  border-color: rgba(232, 122, 62, 0.35);
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme='espresso'] .sticky-note-card.alarm-due {
+  border: 2px solid #f87171 !important;
+}
+
+html[data-theme='espresso'] .sticky-note-content {
+  color: #f3efea;
+}
+
+html[data-theme='espresso'] .sticky-note-actions .fee-link { color: #f0925c; }
+html[data-theme='espresso'] .sticky-note-actions .fee-link:hover { color: #fdba74; }
+html[data-theme='espresso'] .sticky-note-actions .fee-link.danger { color: #f87171; }
+
+html[data-theme='espresso'] .sticky-alarm-tag {
+  background: rgba(232, 122, 62, 0.14);
+  border-color: rgba(232, 122, 62, 0.35);
+  color: #f0c9a8;
+}
+
+html[data-theme='espresso'] .sticky-alarm-tag svg { color: #fb923c; }
+
+html[data-theme='espresso'] .sticky-alarm-tag.due {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #f2a9a2;
+}
+
+html[data-theme='espresso'] .sticky-alarm-tag.due svg { color: #f87171; }
+
+/* Alarm popup */
+html[data-theme='espresso'] .sticky-alarm-icon {
+  background: rgba(232, 122, 62, 0.16);
+  color: #fb923c;
+}
+
+html[data-theme='espresso'] .sticky-alarm-time { color: #b8b2ae; }
+html[data-theme='espresso'] .sticky-alarm-body p { color: #f3efea; }
+
+/* ==================================================================
+   School Assistant — floating launcher + chat drawer (espresso only)
+   ================================================================== */
+
+/* Floating launcher & close button */
+html[data-theme='espresso'] .assistant-launcher,
+html[data-theme='espresso'] .assistant-launcher.open {
+  background: #26201d !important;
+  border: 2px solid rgba(232, 122, 62, 0.45) !important;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55), 0 0 22px rgba(232, 122, 62, 0.18) !important;
+}
+html[data-theme='espresso'] .assistant-launcher:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(232, 122, 62, 0.3) !important;
+}
+html[data-theme='espresso'] .assistant-launcher.open { background: #3b2618 !important; }
+html[data-theme='espresso'] .assistant-launcher-dot {
+  background: #fb923c;
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.25);
+}
+
+/* Drawer container */
+html[data-theme='espresso'] .assistant-panel {
+  background: #1c1715;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 64px rgba(0, 0, 0, 0.6);
+}
+
+/* Header: espresso-to-amber gradient instead of teal */
+html[data-theme='espresso'] .assistant-panel-head {
+  background: linear-gradient(135deg, #2a211b 0%, #3b2618 100%);
+  border-bottom: 1px solid rgba(232, 122, 62, 0.25);
+  color: #ffffff;
+}
+html[data-theme='espresso'] .assistant-identity strong { color: #ffffff; }
+html[data-theme='espresso'] .assistant-identity > div > span:first-of-type { color: #c7c1bc; }
+html[data-theme='espresso'] .assistant-engine,
+html[data-theme='espresso'] .assistant-engine.ai,
+html[data-theme='espresso'] .assistant-engine.local {
+  background: rgba(232, 122, 62, 0.2);
+  color: #fdba74;
+}
+html[data-theme='espresso'] .assistant-head-actions .assistant-icon-button { color: #ffffff; }
+html[data-theme='espresso'] .assistant-head-actions .assistant-icon-button:hover { background: rgba(232, 122, 62, 0.2); color: #fdba74; }
+
+/* Chat body: deep espresso */
+html[data-theme='espresso'] .assistant-panel-body { background: #1c1715; }
+html[data-theme='espresso'] .assistant-panel-body::-webkit-scrollbar-thumb { background: #3a322c; }
+html[data-theme='espresso'] .assistant-card h3,
+html[data-theme='espresso'] .assistant-tool-view h3 { color: #ffffff; }
+html[data-theme='espresso'] .assistant-note,
+html[data-theme='espresso'] .assistant-readonly,
+html[data-theme='espresso'] .assistant-check { color: #c7c1bc; }
+html[data-theme='espresso'] .assistant-error { background: rgba(239, 68, 68, 0.12); color: #f2a9a2; }
+html[data-theme='espresso'] .assistant-empty {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #c7c1bc;
+}
+html[data-theme='espresso'] .assistant-back { color: #f0925c; }
+html[data-theme='espresso'] .assistant-back:hover { color: #fdba74; }
+
+/* Stat cards (Active students / Marked today) */
+html[data-theme='espresso'] .assistant-stat {
+  background: #26201d;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+html[data-theme='espresso'] .assistant-stat span { color: #b8b2ae; }
+html[data-theme='espresso'] .assistant-stat strong { color: #ffffff; }
+html[data-theme='espresso'] .assistant-stat.good strong { color: #6ee7b7; }
+html[data-theme='espresso'] .assistant-stat.warn strong { color: #fbbf24; }
+html[data-theme='espresso'] .assistant-stat.bad strong { color: #f87171; }
+html[data-theme='espresso'] .assistant-stat.info strong { color: #fb923c; }
+
+/* Tables, lists, notices inside the drawer */
+html[data-theme='espresso'] .assistant-table-wrap { border-color: rgba(255, 255, 255, 0.09); }
+html[data-theme='espresso'] .assistant-table th { background: #26201d; color: #b8b2ae; }
+html[data-theme='espresso'] .assistant-table td { border-color: rgba(255, 255, 255, 0.07); color: #e8e2dd; }
+html[data-theme='espresso'] .assistant-table tbody tr:hover td { background: rgba(232, 122, 62, 0.08); }
+html[data-theme='espresso'] .assistant-list li,
+html[data-theme='espresso'] .assistant-rows li {
+  background: #26201d;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+html[data-theme='espresso'] .assistant-list strong,
+html[data-theme='espresso'] .assistant-rows strong { color: #f3efea; }
+html[data-theme='espresso'] .assistant-list span,
+html[data-theme='espresso'] .assistant-rows span { color: #b8b2ae; }
+html[data-theme='espresso'] .assistant-list em { color: #f0925c; }
+html[data-theme='espresso'] .assistant-notice {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+html[data-theme='espresso'] .assistant-notice-head strong { color: #f3efea; }
+html[data-theme='espresso'] .assistant-notice-head span { color: #f0925c; }
+html[data-theme='espresso'] .assistant-notice pre { color: #c7c1bc; }
+html[data-theme='espresso'] .assistant-list-head strong { color: #b8b2ae; }
+html[data-theme='espresso'] .assistant-list-head span { color: #8a8580; }
+html[data-theme='espresso'] .assistant-followups-label { color: #8a8580; }
+html[data-theme='espresso'] .assistant-count { color: #8a8580; }
+html[data-theme='espresso'] .assistant-field > span { color: #b8b2ae; }
+html[data-theme='espresso'] .assistant-field input,
+html[data-theme='espresso'] .assistant-field select,
+html[data-theme='espresso'] .assistant-field textarea {
+  background: #26201d;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f3efea;
+}
+html[data-theme='espresso'] .assistant-field input:focus,
+html[data-theme='espresso'] .assistant-field select:focus,
+html[data-theme='espresso'] .assistant-field textarea:focus {
+  background: #26201d;
+  border-color: #e87a3e;
+  box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.16);
+}
+
+/* Quick-action chips */
+html[data-theme='espresso'] .assistant-chips {
+  background: #241f1c;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+html[data-theme='espresso'] .assistant-chip {
+  background: #2a231f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f3efea;
+}
+html[data-theme='espresso'] .assistant-chip:hover {
+  background: rgba(232, 122, 62, 0.14);
+  border-color: #e87a3e;
+  color: #fdba74;
+}
+html[data-theme='espresso'] .assistant-chip.quiet { color: #b8b2ae; border-color: rgba(255, 255, 255, 0.09); }
+html[data-theme='espresso'] .assistant-chip.selected {
+  background: #e87a3e;
+  border-color: #e87a3e;
+  color: #ffffff;
+}
+html[data-theme='espresso'] .assistant-pill {
+  background: #2a231f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f3efea;
+}
+html[data-theme='espresso'] .assistant-pill:hover:not(:disabled) {
+  background: rgba(232, 122, 62, 0.14);
+  border-color: #e87a3e;
+}
+html[data-theme='espresso'] .assistant-actions .ghost-button,
+html[data-theme='espresso'] .assistant-tool-actions .ghost-button { color: #f0925c; }
+html[data-theme='espresso'] .assistant-actions .ghost-button:hover { background: rgba(232, 122, 62, 0.12); color: #fdba74; }
+
+/* Composer: input + camera / mic / send buttons */
+html[data-theme='espresso'] .assistant-composer {
+  background: #241f1c;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+html[data-theme='espresso'] .assistant-composer input {
+  background: #26201d;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f3efea;
+}
+html[data-theme='espresso'] .assistant-composer input::placeholder { color: #8a8580; }
+html[data-theme='espresso'] .assistant-composer input:focus {
+  background: #26201d;
+  border-color: #e87a3e;
+  box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.18);
+}
+html[data-theme='espresso'] .assistant-send {
+  background: #e87a3e !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(232, 122, 62, 0.3);
+}
+html[data-theme='espresso'] .assistant-send:hover:not(:disabled) { background: #fb923c !important; }
+html[data-theme='espresso'] .assistant-camera,
+html[data-theme='espresso'] .assistant-mic {
+  background: #26201d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e87a3e;
+}
+html[data-theme='espresso'] .assistant-camera:hover:not(:disabled),
+html[data-theme='espresso'] .assistant-mic:hover:not(.listening) {
+  background: rgba(232, 122, 62, 0.14);
+  border-color: #e87a3e;
+  color: #fdba74;
+}
+html[data-theme='espresso'] .assistant-mic.listening {
+  background: #e0453c;
+  border-color: #e0453c;
+  color: #ffffff;
+}
+html[data-theme='espresso'] .assistant-voice-notice,
+html[data-theme='espresso'] .assistant-engine-notice {
+  background: rgba(232, 122, 62, 0.08);
+  border: 1px solid rgba(232, 122, 62, 0.22);
+  color: #d6d1cd;
+}
+html[data-theme='espresso'] .assistant-attachment {
+  background: #26201d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+html[data-theme='espresso'] .assistant-attachment span { color: #c7c1bc; }
+html[data-theme='espresso'] .assistant-attachment img { border-color: rgba(255, 255, 255, 0.1); }
+
+/* ==================================================================
+   Settings — accent palette cards + School Letterhead (espresso only)
+   ================================================================== */
+
+/* Accent palette option cards */
+html[data-theme='espresso'] .appearance-swatch {
+  background: #26201d;
+  border: 1.5px solid rgba(255, 255, 255, 0.11);
+  color: #ece7e2;
+}
+html[data-theme='espresso'] .appearance-swatch:hover { border-color: rgba(232, 122, 62, 0.5); }
+html[data-theme='espresso'] .appearance-swatch.on {
+  background: rgba(232, 122, 62, 0.14);
+  border-color: #e87a3e;
+  box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.18);
+  color: #f3efea;
+}
+html[data-theme='espresso'] .appearance-swatch-dot { color: #ffffff; }
+
+/* School Letterhead card header */
+html[data-theme='espresso'] .letterhead-card .appearance-icon {
+  background: rgba(232, 122, 62, 0.14);
+  color: #fb923c;
+}
+html[data-theme='espresso'] .letterhead-card .appearance-head h2 { color: #ffffff; }
+html[data-theme='espresso'] .letterhead-card .appearance-head p { color: #c7c1bc; }
+html[data-theme='espresso'] .letterhead-card .eyebrow { color: #b8b2ae; }
+
+/* Letterhead mode pills (Default / Uploaded) */
+html[data-theme='espresso'] .letterhead-mode-pill {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #c7c1bc;
+}
+html[data-theme='espresso'] .letterhead-mode-pill:hover {
+  border-color: #e87a3e;
+  color: #fdba74;
+}
+html[data-theme='espresso'] .letterhead-mode-pill.on {
+  background: #e87a3e;
+  border-color: #e87a3e;
+  color: #ffffff;
+}
+
+/* Letterhead preview: warm dark paper instead of glaring white.
+   Scoped to the on-screen preview only — printed A4 output is untouched. */
+html[data-theme='espresso'] .letterhead-preview-paper {
+  background: #1d1816;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+html[data-theme='espresso'] .letterhead-preview-paper .letterhead {
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+}
+html[data-theme='espresso'] .letterhead-preview-paper .letterhead-name { color: #ffffff; }
+html[data-theme='espresso'] .letterhead-preview-paper .letterhead-urdu { color: #f3efea; }
+html[data-theme='espresso'] .letterhead-preview-paper .letterhead-contact { color: #c7c1bc; }
+html[data-theme='espresso'] .letterhead-preview-paper .letterhead-registration { color: #fdba74; }
+html[data-theme='espresso'] .letterhead-preview-paper .letterhead-authority-caption { color: #a8a29e; }
+html[data-theme='espresso'] .letterhead-preview-paper .letterhead-title { color: #f0925c; }
+
+/* --- Sidebar clock (NeonClock) ---------------------------------------------
+   Dark espresso glass pill replacing the light neon glass. Scoped strictly
+   to this theme; the Light and Dark themes keep their own look. */
+html[data-theme='espresso'] .neon-clock {
+  border: 1px solid rgba(232, 122, 62, 0.24);
+  border-radius: 18px;
+  background: linear-gradient(150deg, #2a231f 0%, #241f1c 100%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+/* Warm ember sheen instead of the teal/magenta drift. */
+html[data-theme='espresso'] .neon-clock-glow {
+  background:
+    radial-gradient(42% 60% at 18% 24%, rgba(232, 122, 62, 0.16), transparent 70%),
+    radial-gradient(38% 58% at 84% 78%, rgba(180, 86, 42, 0.12), transparent 72%);
+}
+html[data-theme='espresso'] .neon-clock-time {
+  color: #fff7ed;
+  text-shadow: 0 0 10px rgba(232, 122, 62, 0.35);
+}
+html[data-theme='espresso'] .neon-clock-colon { color: #fb923c; text-shadow: none; }
+html[data-theme='espresso'] .neon-clock-seconds {
+  color: #fb923c;
+  text-shadow: 0 0 8px rgba(251, 146, 60, 0.45);
+}
+html[data-theme='espresso'] .neon-clock-meridiem {
+  color: #e87a3e;
+  text-shadow: 0 0 8px rgba(232, 122, 62, 0.45);
+}
+html[data-theme='espresso'] .neon-clock-date { color: #c7c1bc; }
+html[data-theme='espresso'] .neon-clock-date b {
+  color: #f3efea;
+  text-shadow: none;
+}
+html[data-theme='espresso'] .neon-clock-dot {
+  background: #e87a3e;
+  box-shadow: 0 0 6px rgba(232, 122, 62, 0.7);
+}
+/* ============================================================
+Staff Management & Add Staff Member — Espresso Theme Override
+============================================================ */
+[data-theme='espresso'] .bg-white,
+[data-theme='espresso'] .bg-slate-50,
+[data-theme='espresso'] .bg-slate-100 {
+background-color: #241f1c !important;
+border-color: rgba(255, 255, 255, 0.08) !important;
+color: #f5f0ec !important;
+}
+[data-theme='espresso'] .text-slate-900,
+[data-theme='espresso'] .text-slate-800,
+[data-theme='espresso'] .text-slate-700 {
+color: #ffffff !important;
+}
+[data-theme='espresso'] .text-slate-600,
+[data-theme='espresso'] .text-slate-500 {
+color: #a39e9a !important;
+}
+[data-theme='espresso'] button.border-slate-200,
+[data-theme='espresso'] button.border-slate-300,
+[data-theme='espresso'] label.border-slate-200,
+[data-theme='espresso'] label.border-slate-300 {
+background-color: #2a231f !important;
+border-color: rgba(232, 122, 62, 0.35) !important;
+color: #f5f0ec !important;
+}
+[data-theme='espresso'] button.border-slate-200:hover,
+[data-theme='espresso'] button.border-slate-300:hover,
+[data-theme='espresso'] label.border-slate-200:hover,
+[data-theme='espresso'] label.border-slate-300:hover {
+background-color: rgba(232, 122, 62, 0.16) !important;
+border-color: #e87a3e !important;
+color: #ffffff !important;
+}
+[data-theme='espresso'] .border-sky-500,
+[data-theme='espresso'] .border-sky-600,
+[data-theme='espresso'] .border-teal-500,
+[data-theme='espresso'] .border-emerald-500 {
+border-color: #e87a3e !important;
+}
+
+/* ============================================================
+Add Staff Member modal — espresso surfaces for the wizard pills
+and the profile photo card (scoped to this theme only)
+============================================================ */
+[data-theme='espresso'] .staff-form-tabs {
+border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme='espresso'] .staff-form-tab {
+background: #241f1c;
+border-color: rgba(255, 255, 255, 0.10);
+color: #d6d1cd;
+}
+[data-theme='espresso'] .staff-form-tab:hover {
+border-color: rgba(232, 122, 62, 0.5);
+color: #ffffff;
+}
+[data-theme='espresso'] .staff-form-tab.active {
+background: rgba(232, 122, 62, 0.16);
+border-color: #e87a3e;
+color: #fdba74;
+}
+[data-theme='espresso'] .staff-form-tab-index {
+background: rgba(255, 255, 255, 0.08);
+color: #c7c1bc;
+}
+[data-theme='espresso'] .staff-form-tab.active .staff-form-tab-index {
+background: #e87a3e;
+color: #ffffff;
+}
+[data-theme='espresso'] .staff-photo-row {
+background: #241f1c;
+border-color: rgba(255, 255, 255, 0.10);
+}
+[data-theme='espresso'] .staff-photo-preview {
+background: #2a231f;
+border-color: rgba(255, 255, 255, 0.12);
+box-shadow: none;
+color: #fb923c;
+}
+[data-theme='espresso'] .staff-photo-caption { color: #f3efea; }
+[data-theme='espresso'] .staff-photo-actions small { color: #b8b2ae; }
+/* "Upload photo" / "Use camera" / "Remove": warm dark buttons with clear text */
+[data-theme='espresso'] .staff-photo-buttons .secondary-button {
+background: #2a231f;
+border: 1px solid rgba(255, 255, 255, 0.14);
+color: #f3efea;
+}
+[data-theme='espresso'] .staff-photo-buttons .secondary-button:hover:not(:disabled) {
+background: rgba(232, 122, 62, 0.16);
+border-color: #e87a3e;
+color: #fdba74;
+}
+/* Greeting bubble: espresso glass with warm text and amber close */
+html[data-theme='espresso'] .assistant-greet {
+background: #26201d;
+border-color: rgba(232, 122, 62, 0.3);
+color: #f3efea;
+box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+html[data-theme='espresso'] .assistant-greet-close { color: #b8b2ae; }
+html[data-theme='espresso'] .assistant-greet-close:hover {
+background: rgba(232, 122, 62, 0.16);
+color: #fdba74;
+}
+/* Inline robot fallback keeps the dark circle + amber lines in every theme */
+.assistant-bot-fallback { width: 100%; height: 100%; display: block; }
+/* ============================================================
+Reports & Fee Follow-up — espresso surfaces and readable text
+(scoped to this theme only; layout untouched)
+============================================================ */
+/* Fee Follow-up KPI summary cards: dark espresso card surfaces */
+[data-theme='espresso'] .fee-kpi {
+background: #241f1c;
+border-color: rgba(255, 255, 255, 0.10);
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+[data-theme='espresso'] .fee-kpi span { color: #a39e9a; }
+[data-theme='espresso'] .fee-kpi small { color: #b8b2ae; }
+[data-theme='espresso'] .fee-kpi.mint .fee-kpi-icon { background: rgba(47, 125, 87, 0.22); color: #7fd6a4; }
+[data-theme='espresso'] .fee-kpi.sky .fee-kpi-icon { background: rgba(47, 109, 134, 0.28); color: #8fd0e0; }
+[data-theme='espresso'] .fee-kpi.sun .fee-kpi-icon { background: rgba(232, 122, 62, 0.18); color: #fb923c; }
+[data-theme='espresso'] .fee-kpi.coral .fee-kpi-icon { background: rgba(168, 72, 58, 0.24); color: #f0a08a; }
+
+/* Printable Registers desk + filter bar: dark espresso surfaces */
+[data-theme='espresso'] .util-report-desk {
+background: #241f1c;
+border-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme='espresso'] .report-filter-bar {
+background: #241f1c;
+border-color: rgba(255, 255, 255, 0.10);
+}
+[data-theme='espresso'] .report-filter-bar .control-field > span,
+[data-theme='espresso'] .report-filter-bar .control-field label,
+[data-theme='espresso'] .report-filter-bar .control-field { color: #d6d1cd; }
+[data-theme='espresso'] .report-filter-bar .control-field input,
+[data-theme='espresso'] .report-filter-bar .control-field select {
+background: #2a231f;
+border-color: rgba(255, 255, 255, 0.14);
+color: #f3efea;
+color-scheme: dark;
+}
+[data-theme='espresso'] .report-filter-hint { color: #a39e9a; }
+[data-theme='espresso'] .cal-hint { color: #a39e9a; }
+
+/* Report card text: bright white titles, soft warm gray descriptions */
+[data-theme='espresso'] .util-report-desk-head h2 { color: #ffffff; }
+[data-theme='espresso'] .util-report-desk-head p { color: #a39e9a; }
+[data-theme='espresso'] .report-category-head h3 { color: #ffffff; }
+[data-theme='espresso'] .report-category-head p { color: #a39e9a; }
+[data-theme='espresso'] .report-card {
+background: #241f1c;
+border-color: rgba(255, 255, 255, 0.10);
+}
+[data-theme='espresso'] .report-card:hover { border-color: rgba(232, 122, 62, 0.5); }
+[data-theme='espresso'] .report-card-copy strong { color: #ffffff; }
+[data-theme='espresso'] .report-card-copy span,
+[data-theme='espresso'] .report-card p { color: #a39e9a; }
+[data-theme='espresso'] .report-card.exam-report-card .report-card-copy p { color: #a39e9a; }
+[data-theme='espresso'] .report-card-icon {
+background: rgba(232, 122, 62, 0.14);
+color: #fb923c;
+}
+[data-theme='espresso'] .exam-report-paper {
+background: rgba(232, 122, 62, 0.15);
+color: #fdba74;
+}
+[data-theme='espresso'] .report-card-note { color: #e0a566; }
+[data-theme='espresso'] .fee-kpi strong { color: #ffffff; }
+
+/* ============================================================
+Acknowledgment Receipt preview — the paper must stay white with
+dark ink in every theme, and the fee table must fit the paper
+============================================================ */
+[data-theme='espresso'] .ack-paper,
+[data-theme='espresso'] .ack-paper.thermal {
+background: #ffffff !important;
+border-color: #dbe6ea !important;
+color: #111827 !important;
+}
+[data-theme='espresso'] .ack-paper .ack-head h2,
+[data-theme='espresso'] .ack-paper .ack-head span,
+[data-theme='espresso'] .ack-paper .ack-head .ack-title {
+color: #111827 !important;
+}
+[data-theme='espresso'] .ack-paper .ack-title {
+background: #eef8fa !important;
+border-color: #cfe8ef !important;
+color: #1d5a73 !important;
+}
+[data-theme='espresso'] .ack-paper .ack-identity span,
+[data-theme='espresso'] .ack-paper .ack-meta,
+[data-theme='espresso'] .ack-paper .ack-meta strong {
+color: #6b7280 !important;
+}
+[data-theme='espresso'] .ack-paper .ack-identity strong,
+[data-theme='espresso'] .ack-paper .ack-sign {
+color: #111827 !important;
+}
+[data-theme='espresso'] .ack-paper .ack-remarks {
+background: #f7fbfc !important;
+border-color: #e6eff3 !important;
+color: #111827 !important;
+}
+[data-theme='espresso'] .ack-paper .ack-remarks p { color: #111827 !important; }
+[data-theme='espresso'] .ack-paper .ack-lines,
+[data-theme='espresso'] .ack-paper .ack-line,
+[data-theme='espresso'] .ack-paper .ack-line > span,
+[data-theme='espresso'] .ack-paper .ack-line > b {
+background: #ffffff !important;
+color: #111827 !important;
+border-bottom-color: #eef3f5 !important;
+}
+[data-theme='espresso'] .ack-paper .ack-line.ack-credit > b { color: #2f7d57 !important; }
+/* The fee rows stay strictly inside the paper: full width, no overflow */
+.ack-paper .ack-lines { display: block; width: 100%; max-width: 100%; }
+.ack-paper .ack-line { display: flex; justify-content: space-between; max-width: 100%; }
+.ack-paper .ack-line > b { white-space: nowrap; }
+.ack-paper { overflow-x: hidden; }
+
+/* ============================================================
+   Principal's Desk card (portal) — the card body uses dark ink
+   tuned for the light theme; on espresso surfaces it disappears.
+   Force white headings and light body text, card stays light-less.
+   ============================================================ */
+[data-theme='espresso'] .principals-desk-card {
+  background: #241f1c;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme='espresso'] .principals-desk-header {
+  background: linear-gradient(135deg, #2a211b 0%, #3b2618 100%);
+}
+[data-theme='espresso'] .principals-desk-photo,
+[data-theme='espresso'] .principals-desk-photo-placeholder {
+  border-color: #241f1c;
+}
+[data-theme='espresso'] .principals-desk-eyebrow {
+  color: #f0925c !important;
+}
+[data-theme='espresso'] .principals-desk-greeting,
+[data-theme='espresso'] .principals-desk-signature strong {
+  color: #ffffff !important;
+}
+[data-theme='espresso'] .principals-desk-message p {
+  color: #d6d1cd !important;
+}
+[data-theme='espresso'] .principals-desk-signature small {
+  color: #a39e9a !important;
+}
+
+/* ============================================================
+   Contrast sweep — Fee Management footer + empty states,
+   Reports / Fee Follow-up KPI + register cards, and the
+   Principal's Desk card. Scoped to espresso; layout untouched.
+   These rules use html-prefixed selectors and !important where
+   base rules in index.css are imported after this file and
+   would otherwise win the cascade tie.
+   ============================================================ */
+
+/* ---- Fee Management: table footer totals (e.g. Total receivings) ---- */
+html[data-theme='espresso'] .fee-total-row td,
+html[data-theme='espresso'] .fee-total-row.muted td {
+  background: #2a231f !important;
+  color: #ffffff !important;
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+}
+html[data-theme='espresso'] .fee-total-row.muted td { color: #c7c1bc !important; }
+html[data-theme='espresso'] .fee-total-row .fee-age-old { color: #fdba74 !important; }
+
+/* ---- Fee Management: bottom hint box ("Load a student above…") ---- */
+html[data-theme='espresso'] .fee-hint {
+  background: #241f1c !important;
+  color: #fb923c !important;
+  border: 1px solid rgba(232, 122, 62, 0.28) !important;
+}
+html[data-theme='espresso'] p.fee-hint,
+html[data-theme='espresso'] .fee-hint[class*="fee"] {
+  background: #241f1c !important;
+  color: #f3efea !important;
+}
+html[data-theme='espresso'] .fee-hint svg { color: #fb923c !important; }
+
+/* ---- Fee Follow-up / Reports: pastel KPI summary cards ---- */
+html[data-theme='espresso'] .fee-kpi,
+html[data-theme='espresso'] .fee-kpi.mint,
+html[data-theme='espresso'] .fee-kpi.sky,
+html[data-theme='espresso'] .fee-kpi.sun,
+html[data-theme='espresso'] .fee-kpi.coral {
+  background: #241f1c !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+html[data-theme='espresso'] .fee-kpi strong,
+html[data-theme='espresso'] .fee-kpi strong.text-slate-900,
+html[data-theme='espresso'] .fee-kpi strong[style] { color: #ffffff !important; }
+html[data-theme='espresso'] .fee-kpi div > span { color: #d6d1cd !important; }
+html[data-theme='espresso'] .fee-kpi small { color: #a39e9a !important; }
+
+/* ---- Reports: Printable Registers desk, filter bar, register cards ---- */
+html[data-theme='espresso'] .util-report-desk {
+  background: #241f1c !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+html[data-theme='espresso'] .report-filter-bar {
+  background: #241f1c !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+html[data-theme='espresso'] .report-filter-bar .control-field > span,
+html[data-theme='espresso'] .report-filter-bar .control-field label,
+html[data-theme='espresso'] .report-filter-bar .control-field { color: #d6d1cd !important; }
+html[data-theme='espresso'] .report-filter-bar .control-field input,
+html[data-theme='espresso'] .report-filter-bar .control-field select {
+  background: #2a231f !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f3efea !important;
+  color-scheme: dark;
+}
+html[data-theme='espresso'] .report-filter-hint { color: #a39e9a !important; }
+html[data-theme='espresso'] .util-report-desk-head h2 { color: #ffffff !important; }
+html[data-theme='espresso'] .util-report-desk-head p { color: #a39e9a !important; }
+html[data-theme='espresso'] .report-category-head h3,
+html[data-theme='espresso'] .exam-report-group .report-category-head h3 { color: #ffffff !important; }
+html[data-theme='espresso'] .report-category-head p { color: #a39e9a !important; }
+html[data-theme='espresso'] .report-card {
+  background: #241f1c !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+html[data-theme='espresso'] .report-card:hover { border-color: rgba(232, 122, 62, 0.5) !important; }
+html[data-theme='espresso'] .report-card h2,
+html[data-theme='espresso'] .report-card-copy strong { color: #ffffff !important; }
+html[data-theme='espresso'] .report-card p,
+html[data-theme='espresso'] .report-card-copy span { color: #a39e9a !important; }
+html[data-theme='espresso'] .report-card-icon { background: rgba(232, 122, 62, 0.14) !important; color: #fb923c !important; }
+html[data-theme='espresso'] .report-card-note { color: #e0a566 !important; }
+
+/* ---- Principal's Desk: bright headings, readable body (espresso) ---- */
+html[data-theme='espresso'] .principals-desk-card {
+  background: #241f1c !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+html[data-theme='espresso'] .principals-desk-header {
+  background: linear-gradient(135deg, #2a211b 0%, #3b2618 100%) !important;
+}
+html[data-theme='espresso'] .principals-desk-photo,
+html[data-theme='espresso'] .principals-desk-photo-placeholder { border-color: #241f1c !important; }
+html[data-theme='espresso'] .principals-desk-eyebrow { color: #f0925c !important; }
+html[data-theme='espresso'] .principals-desk-greeting,
+html[data-theme='espresso'] .principals-desk-signature strong { color: #ffffff !important; }
+html[data-theme='espresso'] .principals-desk-message p { color: #d6d1cd !important; }
+html[data-theme='espresso'] .principals-desk-signature small { color: #a39e9a !important; }
+
+/* ---- Exams Setup: Passing Policy fieldset inside the exam modal (espresso) ---- */
+html[data-theme='espresso'] .passing-policy {
+  background: #241b17 !important;
+  border-color: #4a3830 !important;
+}
+html[data-theme='espresso'] .passing-policy legend {
+  color: #f5ebe0 !important;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  line-height: 1.4;
+}
+html[data-theme='espresso'] .passing-policy .control-field > span,
+html[data-theme='espresso'] .passing-policy .control-field { color: #cbbba8 !important; }
+html[data-theme='espresso'] .passing-policy .control-field input {
+  background: #2a231f !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f3efea !important;
+  color-scheme: dark;
+}
+html[data-theme='espresso'] .passing-policy .exam-mark-select {
+  background: #2a231f !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f3efea !important;
+  color-scheme: dark;
+}
+html[data-theme='espresso'] .passing-rule {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+html[data-theme='espresso'] .passing-rule:hover {
+  border-color: rgba(217, 119, 54, 0.55) !important;
+  background: rgba(217, 119, 54, 0.08) !important;
+}
+html[data-theme='espresso'] .passing-rule.active {
+  border-color: #d97736 !important;
+  background: rgba(232, 122, 62, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(217, 119, 54, 0.18) !important;
+}
+html[data-theme='espresso'] .passing-rule strong { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .passing-rule small { color: #cbbba8 !important; }
+html[data-theme='espresso'] .passing-rule input { accent-color: #d97736; }
+html[data-theme='espresso'] .passing-policy .exam-policy-note { color: #cbbba8 !important; }
+
+/* ---- Exams modals: Add/Edit Subject + Report Card details (espresso) ---- */
+html[data-theme='espresso'] .notice-modal h2,
+html[data-theme='espresso'] .exam-report-modal h2,
+html[data-theme='espresso'] .exam-report-head h2 { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .notice-modal > p,
+html[data-theme='espresso'] .exam-report-head p { color: #cbbba8 !important; }
+
+/* Subject toggles + tags in the "Add a subject" modal */
+html[data-theme='espresso'] .subject-toggle {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+html[data-theme='espresso'] .subject-toggle:hover { border-color: rgba(217, 119, 54, 0.55) !important; }
+html[data-theme='espresso'] .subject-toggle.on {
+  border-color: #d97736 !important;
+  background: rgba(232, 122, 62, 0.12) !important;
+}
+html[data-theme='espresso'] .subject-toggle strong { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .subject-toggle small { color: #cbbba8 !important; }
+html[data-theme='espresso'] .subject-toggle input { accent-color: #d97736; }
+html[data-theme='espresso'] .subject-tag {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #cbbba8 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html[data-theme='espresso'] .subject-tag.compulsory { background: rgba(232, 122, 62, 0.16) !important; color: #fdba74 !important; border-color: rgba(217, 119, 54, 0.45) !important; }
+html[data-theme='espresso'] .subject-tag.grade-only { background: rgba(232, 122, 62, 0.12) !important; color: #f0c08a !important; border-color: rgba(217, 119, 54, 0.35) !important; }
+html[data-theme='espresso'] .subject-tag.optional { background: rgba(232, 122, 62, 0.12) !important; color: #e0a566 !important; border-color: rgba(217, 119, 54, 0.35) !important; }
+
+/* Report Card modal: summary boxes, table, status pills */
+html[data-theme='espresso'] .exam-report-stats > div {
+  background: #241b17 !important;
+  border-color: #4a3830 !important;
+}
+html[data-theme='espresso'] .exam-report-stats span { color: #cbbba8 !important; }
+html[data-theme='espresso'] .exam-report-stats strong { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .exam-report-stats strong small { color: #cbbba8 !important; }
+html[data-theme='espresso'] .exam-report-table { background: #241b17 !important; border-color: #4a3830 !important; }
+html[data-theme='espresso'] .exam-report-note { color: #cbbba8 !important; }
+html[data-theme='espresso'] .exam-status-pill.pass { background: rgba(232, 122, 62, 0.15) !important; color: #fdba74 !important; border-color: rgba(217, 119, 54, 0.45) !important; }
+html[data-theme='espresso'] .exam-status-pill.fail { background: rgba(193, 90, 76, 0.16) !important; color: #f0a49a !important; border-color: rgba(193, 90, 76, 0.45) !important; }
+html[data-theme='espresso'] .exam-status-pill.incomplete { background: rgba(255, 255, 255, 0.06) !important; color: #cbbba8 !important; border-color: rgba(255, 255, 255, 0.14) !important; }
+html[data-theme='espresso'] .exam-grade.pass { background: rgba(232, 122, 62, 0.15) !important; color: #fdba74 !important; border-color: rgba(217, 119, 54, 0.45) !important; }
+html[data-theme='espresso'] .exam-grade.fail { background: rgba(193, 90, 76, 0.16) !important; color: #f0a49a !important; border-color: rgba(193, 90, 76, 0.45) !important; }
+
+/* Teacher's Remarks editor on the report card */
+html[data-theme='espresso'] .report-remark-editor {
+  background: #241b17 !important;
+  border-color: #4a3830 !important;
+}
+html[data-theme='espresso'] .report-remark-editor textarea {
+  background: #2a231f !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f3efea !important;
+}
+html[data-theme='espresso'] .report-remark-editor textarea::placeholder { color: #a39e9a !important; }
+html[data-theme='espresso'] .report-remark-editor textarea:focus { box-shadow: 0 0 0 3px rgba(217, 119, 54, 0.18) !important; }
+html[data-theme='espresso'] .report-remark-head .eyebrow { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .report-remark-source { background: rgba(232, 122, 62, 0.15) !important; color: #fdba74 !important; }
+html[data-theme='espresso'] .report-remark-count { color: #cbbba8 !important; }
+html[data-theme='espresso'] .report-remark-hint { color: #cbbba8 !important; }
+html[data-theme='espresso'] .report-remark-hint svg { color: #fb923c !important; }
+
+/* Never print the on-screen remark editor extras with the A4 report card */
+@media print {
+  .report-remark-editor,
+  .report-remark-count,
+  .report-remark-hint,
+  .report-remark-source { display: none !important; }
+}
+
+/* Bulk "Print Report Cards" dialog on the Examination header */
+html[data-theme='espresso'] .bulk-print-modal {
+  background: #241b17 !important;
+  border-color: #4a3830 !important;
+}
+html[data-theme='espresso'] .bulk-print-modal .eyebrow { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .bulk-print-title { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .bulk-print-subtitle { color: #cbbba8 !important; }
+html[data-theme='espresso'] .bulk-print-modes { color-scheme: dark; }
+html[data-theme='espresso'] .bulk-print-mode {
+  background: #2a231f !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme='espresso'] .bulk-print-mode:hover {
+  border-color: rgba(217, 119, 54, 0.55) !important;
+  background: rgba(232, 122, 62, 0.08) !important;
+}
+html[data-theme='espresso'] .bulk-print-mode.active {
+  border-color: #d97736 !important;
+  background: rgba(232, 122, 62, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(217, 119, 54, 0.18) !important;
+}
+html[data-theme='espresso'] .bulk-print-mode strong { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .bulk-print-mode small { color: #cbbba8 !important; }
+html[data-theme='espresso'] .bulk-print-count { color: #cbbba8 !important; }
+html[data-theme='espresso'] .bulk-print-modal .control-field { color: #f5ebe0 !important; }
+html[data-theme='espresso'] .bulk-print-modal select,
+html[data-theme='espresso'] .bulk-print-modal input {
+  background: #2a231f !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f3efea !important;
+}
+html[data-theme='espresso'] .dmc-warning {
+  background: rgba(193, 90, 76, 0.16) !important;
+  border-color: rgba(193, 90, 76, 0.45) !important;
+  color: #f0a49a !important;
+}

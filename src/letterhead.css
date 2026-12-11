@@ -1,0 +1,439 @@
+/* --- Official letterhead ---------------------------------------------------
+   One header shared by every printed document in the school: student and staff
+   certificates, fee challans and vouchers, report cards, roll number slips and
+   salary slips.
+
+   Left   the school's own logo
+   Centre the school's name in English and Urdu, then the address, phone, email
+          and website, then the registration strip
+   Right  the registration authority's emblem, with a small caption
+
+   The three columns are laid out as a grid so the centre block stays centred on
+   the page whatever the two logos are shaped like, and the authority column is
+   only drawn when a logo has actually been uploaded. */
+
+.letterhead {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #16232d;
+}
+
+.letterhead-logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+/* An empty slot, so the centre block keeps its place when there is no logo. */
+.letterhead-slot {
+  width: 62px;
+  height: 62px;
+}
+
+.letterhead-copy {
+  min-width: 0;
+  text-align: center;
+}
+
+.letterhead-name {
+  margin: 0;
+  font: 800 22px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -.4px;
+  color: #16232d;
+}
+
+.letterhead-urdu {
+  margin: 2px 0 0;
+  font-size: 17px;
+  color: #16232d;
+}
+
+.letterhead-contact {
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #45596a;
+}
+
+.letterhead-registration {
+  margin: 3px 0 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: #33475a;
+}
+
+.letterhead-authority {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.letterhead-authority-logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.letterhead-authority-caption {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #5a6b76;
+}
+
+.letterhead-title {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #1d6b85;
+}
+
+/* --- Document reference slot -----------------------------------------------
+   A receipt number, a due date or a report period, printed past the authority logo
+   so the school's own details stay in the middle of the page. */
+.letterhead-has-badge { grid-template-columns: 62px minmax(0, 1fr) 62px auto; }
+.letterhead-has-badge.letterhead-compact { grid-template-columns: 50px minmax(0, 1fr) 50px auto; }
+
+.letterhead-badge {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  text-align: right;
+}
+
+/* --- Compact variant -------------------------------------------------------
+   Report cards, roll number slips and other dense sheets have far less vertical
+   room than a certificate, so the same header is drawn smaller. */
+.letterhead.letterhead-compact {
+  grid-template-columns: 52px 1fr 52px;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+.letterhead.letterhead-compact .letterhead-logo,
+.letterhead.letterhead-compact .letterhead-slot,
+.letterhead.letterhead-compact .letterhead-authority-logo {
+  width: 50px;
+  height: 50px;
+}
+.letterhead.letterhead-compact .letterhead-name { font-size: 19px; }
+.letterhead.letterhead-compact .letterhead-urdu { font-size: 15px; }
+.letterhead.letterhead-compact .letterhead-contact { font-size: 10px; }
+.letterhead.letterhead-compact .letterhead-registration { font-size: 9.5px; }
+.letterhead.letterhead-compact .letterhead-title { font-size: 10px; letter-spacing: 1.1px; }
+.letterhead.letterhead-compact .letterhead-authority-caption { font-size: 7px; }
+
+/* --- Print ----------------------------------------------------------------
+   Colour is kept in the printout, and the header is never split across pages. */
+@media print {
+  .letterhead {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* The uploaded school logo must always render in print: forced visible, exact colours,
+     and never shrunk to nothing by a browser's image policy. */
+  .letterhead-logo,
+  .letterhead-authority-logo,
+  .letterhead-uploaded-img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    object-fit: contain;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* --- Themed letterhead -----------------------------------------------------
+   A saved colour sample recolours the built-in header: the school name, the tagline,
+   the contact line and the rule under the header all take the chosen accent, fed in
+   through --lh-accent from SchoolLetterhead.tsx. */
+.letterhead.lh-themed .letterhead-name,
+.letterhead.lh-themed .letterhead-tagline {
+  color: var(--lh-accent, #16232d);
+}
+
+.letterhead-tagline {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #45596a;
+}
+
+.letterhead.lh-themed .letterhead-contact {
+  color: #45596a;
+}
+
+.letterhead.lh-themed {
+  border-bottom-color: var(--lh-accent, #16232d);
+}
+
+/* --- Uploaded letterhead ---------------------------------------------------
+   The school's own pre-printed letterhead paper, drawn full-width in place of the
+   built-in header. */
+.letterhead-uploaded {
+  display: block;
+}
+
+.letterhead-uploaded-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.letterhead-badge-below {
+  justify-content: flex-end;
+  padding-top: 6px;
+}
+
+/* --- Self-drawn print headers ----------------------------------------------
+   The examination report sheets, the detailed marks certificate and the record report
+   sheet draw their own header. PrintSheetHeader swaps in the uploaded letterhead
+   picture when one is saved; a colour sample only recolours, so the built-in header
+   markup prints as usual. */
+.print-sheet-letterhead .letterhead-uploaded-img {
+  margin-bottom: 8px;
+}
+
+.letterhead-title-below,
+.letterhead-badge-below {
+  margin-top: 6px;
+}
+
+.letterhead-title-below {
+  text-align: center;
+}
+
+/* --- Settings card ---------------------------------------------------------
+   The School Letterhead card in Settings. The preview paper is a scaled A4 page so the
+   school sees exactly what a printout will carry. */
+.letterhead-card .appearance-head {
+  margin-bottom: 14px;
+}
+
+.letterhead-mode-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.letterhead-mode-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #dbe4ec);
+  background: transparent;
+  font: 600 13px 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-muted, #5a6b76);
+  cursor: pointer;
+  transition: all .18s ease;
+}
+
+.letterhead-mode-pill:hover {
+  border-color: var(--primary, #1d6b85);
+  color: var(--primary, #1d6b85);
+}
+
+.letterhead-mode-pill.on {
+  background: var(--primary, #1d6b85);
+  border-color: var(--primary, #1d6b85);
+  color: #fff;
+}
+
+/* The preview paper: white, bordered, with a subtle paper shadow, scaled to fit the
+   card. A class toggles the padding off when an uploaded picture fills the paper. */
+.letterhead-preview-paper {
+  background: #fff;
+  border: 1px solid var(--border, #dbe4ec);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(22, 35, 45, .07);
+  overflow-x: auto;
+}
+
+.letterhead-preview-paper.letterhead-preview-uploaded {
+  padding: 0;
+}
+
+.letterhead-preview-uploaded img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.letterhead-template-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.letterhead-template-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border, #dbe4ec);
+  background: var(--surface, #fff);
+  cursor: pointer;
+  text-align: left;
+  transition: all .18s ease;
+}
+
+.letterhead-template-sample:hover {
+  border-color: var(--primary, #1d6b85);
+}
+
+.letterhead-template-sample.chosen {
+  border-color: var(--primary, #1d6b85);
+  box-shadow: 0 0 0 3px rgba(29, 107, 133, .14);
+}
+
+.letterhead-template-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  border-bottom: 2px solid #e5ebef;
+}
+
+.letterhead-template-mini strong {
+  font: 800 13px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -.2px;
+}
+
+.letterhead-template-mini small {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.letterhead-template-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 12.5px 'Plus Jakarta Sans', sans-serif;
+  color: var(--text, #22323f);
+}
+
+.letterhead-field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.letterhead-color-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.letterhead-color-row input[type='color'] {
+  width: 44px;
+  height: 40px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #dbe4ec);
+  background: var(--surface, #fff);
+  cursor: pointer;
+}
+
+.letterhead-color-row input:not([type='color']) {
+  flex: 1;
+}
+
+.letterhead-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.letterhead-dirty-note {
+  color: var(--text-muted, #5a6b76);
+  font-size: 12px;
+}
+
+/* The upload tile: a generous dashed target, replaceable anytime. */
+.letterhead-upload-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.letterhead-drop-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 34px 20px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--border, #b9c6d0);
+  background: var(--surface-2, #f6f9fb);
+  color: var(--text-muted, #5a6b76);
+  cursor: pointer;
+  transition: all .18s ease;
+  text-align: center;
+}
+
+.letterhead-drop-tile:hover {
+  border-color: var(--primary, #1d6b85);
+  color: var(--primary, #1d6b85);
+}
+
+.letterhead-drop-tile strong {
+  font: 700 14px 'Plus Jakarta Sans', sans-serif;
+}
+
+.letterhead-drop-tile small {
+  font-size: 12px;
+}
+
+.letterhead-upload-error {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b3453e;
+}
+
+.letterhead-upload-current {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.letterhead-upload-current img {
+  max-height: 160px;
+  width: auto;
+  align-self: flex-start;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border, #dbe4ec);
+  background: #fff;
+  object-fit: contain;
+}
+
+.letterhead-upload-current-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

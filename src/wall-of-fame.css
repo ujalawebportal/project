@@ -1,0 +1,53 @@
+/* Wall of Fame — two star-student cards shown on every dashboard. */
+.wall-of-fame-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.wall-of-fame-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  border: 1px solid #e4eef2; border-radius: 16px; padding: 18px 16px 16px;
+  background: linear-gradient(180deg, #fbfdfe, #f4fafc);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.wall-of-fame-card:hover { box-shadow: 0 10px 24px #2f6d8618; transform: translateY(-2px); }
+.wall-of-fame-photo {
+  width: 132px; height: 132px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  border: 4px solid #ffffff; box-shadow: 0 0 0 2px #bfdcec, 0 6px 16px #2f6d8622;
+  display: flex; align-items: center; justify-content: center; background: #e8f4f9; color: #7fa9bd;
+}
+.wall-of-fame-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wall-of-fame-body { display: flex; flex-direction: column; gap: 3px; margin-top: 12px; min-width: 0; }
+.wall-of-fame-body strong { color: #2f5468; font-size: 15px; }
+.wall-of-fame-body span { color: #4d7c96; font-size: 12.5px; font-weight: 600; }
+.wall-of-fame-body p { color: #6d8896; font-size: 12px; line-height: 1.55; margin: 4px 0 0; }
+.wall-of-fame-badge {
+  margin-top: 12px; display: inline-flex; align-items: center; gap: 6px;
+  background: #eaf5fb; color: #22708f; border: 1px solid #c4e2f0;
+  border-radius: 999px; padding: 5px 14px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .7px;
+}
+
+.wall-of-fame-editor { max-width: 480px; }
+.wall-of-fame-editor-body { display: flex; flex-direction: column; gap: 14px; }
+.wall-of-fame-slot-tabs { display: flex; gap: 10px; }
+.wall-of-fame-slot-tabs button { flex: 1; justify-content: center; }
+.wall-of-fame-editor-photo { display: flex; align-items: center; gap: 14px; }
+.wall-of-fame-editor-photo > span:first-child,
+.wall-of-fame-editor-photo img:first-child {
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #e8f4f9; color: #7fa9bd; border: 2px solid #bfdcec;
+}
+.wall-of-fame-upload { position: relative; overflow: hidden; cursor: pointer; }
+.wall-of-fame-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+[data-theme="dark"] .wall-of-fame-card { background: #0f172a; border-color: #334155; }
+[data-theme="dark"] .wall-of-fame-card:hover { box-shadow: 0 10px 24px #00000066; }
+[data-theme="dark"] .wall-of-fame-photo { background: #16283b; color: #5f8ba6; box-shadow: 0 0 0 2px #2c4a6b; }
+[data-theme="dark"] .wall-of-fame-body strong { color: #e2e8f0; }
+[data-theme="dark"] .wall-of-fame-body span { color: #8fb8d4; }
+[data-theme="dark"] .wall-of-fame-body p { color: #94a3b8; }
+[data-theme="dark"] .wall-of-fame-badge { background: #14273d; color: #a9c7e8; border-color: #2c4a6b; }
+[data-theme="dark"] .wall-of-fame-editor-photo > span:first-child,
+[data-theme="dark"] .wall-of-fame-editor-photo img:first-child { background: #16283b; border-color: #2c4a6b; color: #5f8ba6; }
+
+@media (max-width: 620px) {
+  .wall-of-fame-grid { grid-template-columns: minmax(0, 1fr); }
+}

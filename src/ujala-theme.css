@@ -1,0 +1,380 @@
+/* ============================================================
+   Ujala Stitch theme — soft-UI refresh from the Ujala Public
+   School Stitch design. Everything here is additive:
+   - Layout/soft-card styling applies on every theme (colors
+     flow through the existing --accent variables, so dark,
+     espresso and accent palettes keep their own looks).
+   - Mobile behaviour is scoped inside @media (max-width: 760px)
+     so desktop is untouched.
+   - No print rules are touched (print styles live in index.css
+     under @media print and win by being more specific there).
+   ============================================================ */
+
+/* ---- Soft ice-blue workspace background + rounded cards ---- */
+.app-shell,
+.main-content {
+  background: #eef6fb;
+}
+
+.main-content {
+  background:
+    radial-gradient(circle at 88% -6%, rgba(110, 189, 221, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at -8% 100%, rgba(138, 210, 223, 0.14) 0%, transparent 45%),
+    #eef6fb;
+}
+
+.page {
+  max-width: 1160px;
+}
+
+.panel,
+.notice-modal,
+.profile-menu,
+.fee-export-menu {
+  border-radius: 22px;
+  box-shadow: 0 12px 32px -12px rgba(35, 73, 90, 0.16);
+}
+
+.module-card,
+.stat-card,
+.report-card,
+.tool-card,
+.section-card {
+  border-radius: 18px;
+  box-shadow: 0 10px 26px -14px rgba(35, 73, 90, 0.22);
+  transition: transform 180ms cubic-bezier(.4, 0, .2, 1), box-shadow 180ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.module-card:hover,
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px -14px rgba(35, 73, 90, 0.3);
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(110, 189, 221, 0.22);
+}
+
+.sidebar {
+  background: linear-gradient(178deg, #ffffff 0%, #f2f9fd 100%);
+}
+
+.welcome-banner {
+  border-radius: 24px;
+  background: linear-gradient(115deg, #4aa3c7 0%, #6ebddd 45%, #8ad2df 100%);
+  box-shadow: 0 18px 40px -14px rgba(53, 132, 168, 0.45);
+}
+
+.primary-button {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4aa3c7, #328eae);
+  box-shadow: 0 10px 22px -8px rgba(50, 142, 174, 0.55);
+}
+
+/* ---- Mobile bottom navigation bar ---- */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(110, 189, 221, 0.28);
+  border-radius: 20px;
+  box-shadow: 0 16px 38px -12px rgba(35, 73, 90, 0.35);
+  padding: 8px 6px;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: stretch;
+}
+
+.mobile-bottom-nav button {
+  border: 0;
+  background: transparent;
+  color: #718593;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border-radius: 14px;
+  font-size: 10.5px;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.mobile-bottom-nav button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-bottom-nav button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #4aa3c7, #328eae);
+  box-shadow: 0 8px 18px -6px rgba(50, 142, 174, 0.6);
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(110, 189, 221, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  color: #328eae;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 11px;
+  box-shadow: 0 6px 14px -8px rgba(35, 73, 90, 0.4);
+}
+
+.sidebar-close {
+  display: none;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(110, 189, 221, 0.3);
+  border-radius: 10px;
+  background: #ffffff;
+  color: #6b8291;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* ============================================================
+   Mobile (<= 760px): drawer sidebar, bottom bar, stacked layout
+   ============================================================ */
+@media (max-width: 760px) {
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    place-items: center;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+  }
+
+  .app-shell {
+    height: 100dvh;
+  }
+
+  /* Sidebar becomes a slide-in drawer that always lists every page
+     name: the app clears the collapsed groups when it opens, and the
+     rules below keep labels visible and the list scrollable. */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 80;
+    width: min(300px, 86vw);
+    background: #ffffff;
+    box-shadow: 0 24px 60px -18px rgba(15, 50, 66, 0.5);
+    transform: translateX(-105%);
+    transition: transform 220ms cubic-bezier(.4, 0, .2, 1);
+  }
+
+  .sidebar .sidebar-close {
+    display: inline-flex;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar.minimized {
+    width: min(300px, 86vw);
+  }
+
+  .sidebar-overlay.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(21, 44, 57, 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  /* Content fills the screen; room for the bottom bar */
+  .main-content {
+    height: 100dvh;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 58px;
+    padding: 10px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb {
+    font-size: 12px;
+    gap: 7px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .topbar .utility-bar {
+    display: none;
+  }
+
+  .topbar .profile-button span {
+    display: none;
+  }
+
+  /* Drawer page names stay readable: never clipped, always labeled */
+  .sidebar .brand {
+    padding-right: 48px;
+  }
+
+  .sidebar .nav-label {
+    padding: 0 13px;
+    margin-bottom: 8px;
+  }
+
+  .sidebar .nav-label-spaced {
+    margin-top: 18px;
+  }
+
+  .sidebar .nav-collapse svg {
+    flex-shrink: 0;
+  }
+
+  .sidebar .nav-button span {
+    white-space: normal;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .page {
+    padding: 16px 14px calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
+  }
+
+  /* No horizontal overflow, anywhere */
+  body,
+  .main-content,
+  .page {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Dashboard: everything stacks as soft white cards */
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 20px;
+  }
+
+  .stat-card {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .stat-card strong {
+    font-size: 17px;
+  }
+
+  .stat-card small {
+    font-size: 9.5px;
+  }
+
+  .welcome-banner {
+    min-height: 0;
+    padding: 22px 18px;
+  }
+
+  .welcome-banner h1 {
+    font-size: 24px;
+    letter-spacing: -0.8px;
+  }
+
+  .school-illustration {
+    opacity: 0.5;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .attendance-panel,
+  .activity-panel {
+    padding: 18px;
+  }
+
+  .attendance-content {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .donut {
+    width: 150px;
+    height: 150px;
+  }
+
+  .module-heading h1 {
+    font-size: 21px;
+  }
+
+  /* Espresso dashboard stacks cleanly too */
+  .esp-kpi-strip {
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  /* Modals fill the phone width comfortably */
+  .notice-modal,
+  .profile-menu {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* Small phones: single-column stats */
+@media (max-width: 420px) {
+  .stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Print is untouched: hide the mobile chrome if a phone prints */
+@media print {
+  .mobile-bottom-nav,
+  .mobile-menu-btn,
+  .sidebar-overlay {
+    display: none !important;
+  }
+
+  .sidebar {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}

@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.assign_fee_challan_number() FROM PUBLIC, anon, authenticated;
